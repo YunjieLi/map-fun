@@ -63,7 +63,8 @@
         "title": "韦小宝",
         "notes": "",
         "pointID": 2,
-        "dress code": "小屁孩"
+        "dress code": "小屁孩",
+        "dress code - end": "小太监"
       },
       "id": "e032dda0cce90fbd4363b883e95749eb"
     },
@@ -393,7 +394,8 @@
         "title": "御前侍卫副总管，穿黄马褂；天地会青木堂香主，陈近南弟子；神龙教白龙使",
         "notes": "海船从秦皇岛登录，回北京",
         "pointID": 9,
-        "dress code": "江湖"
+        "dress code": "江湖，船上",
+        "dress code - end": "江湖"
       },
       "id": "fc9407ae08ad6f061947533e69ffbfe4"
     },
@@ -415,7 +417,8 @@
         "title": "骁骑营正黄旗副都统；天地会青木堂香主，陈近南弟子；神龙教白龙使",
         "notes": "",
         "pointID": 3,
-        "dress code": "朝服"
+        "dress code": "船上，江湖",
+        "dress code - end": "朝服"
       },
       "id": "a05466ef80c17a35f40d16713561cc75"
     },
@@ -437,7 +440,8 @@
         "title": "骁骑营正黄旗副都统；天地会青木堂香主，陈近南弟子；神龙教白龙使；少林弟子晦明",
         "notes": "",
         "pointID": 10,
-        "dress code": "和尚"
+        "dress code": "江湖",
+        "dress code - end": "和尚"
       },
       "id": "d9f775bcdff474901e441c0c0dc3a545"
     },
@@ -547,7 +551,8 @@
         "title": "骁骑营正黄旗副都统、兼御前侍卫副总管；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子",
         "notes": "河间到献县之间",
         "pointID": 13,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "dress code - end": "朝服"
       },
       "id": "11438a422b2a38dbf6bc21584763f95f"
     },
@@ -745,7 +750,8 @@
         "title": "",
         "notes": "从天津出海。离神龙岛不远处，左舷前方的一座无名小岛",
         "pointID": 19,
-        "dress code": "朝服"
+        "dress code": "江湖，船上",
+        "dress code - end": "江湖"
       },
       "id": "b53d8ea45dff686a96ae46aa3c0b9784"
     },
@@ -754,8 +760,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.8633645,
-          43.3266836
+          131.5289303,
+          42.9673378
         ]
       },
       "properties": {
@@ -767,7 +773,8 @@
         "title": "",
         "notes": "很冷，有很多浮冰。登陆后是无边无际的平原",
         "pointID": 20,
-        "dress code": "江湖"
+        "dress code": "船上",
+        "dress code - end": "荒岛"
       },
       "id": "b6c8f69a87a7017c2f91d57083a21f3e"
     },
@@ -1053,7 +1060,8 @@
         "title": "",
         "notes": "",
         "pointID": 9,
-        "dress code": "江湖"
+        "dress code": "江湖，船上",
+        "dress code - end": "江湖"
       },
       "id": "d21264ecb4861d5658f81cfaec4e8fd9"
     },
@@ -1075,7 +1083,8 @@
         "title": "二等通吃伯",
         "notes": "",
         "pointID": 19,
-        "dress code": "江湖"
+        "dress code": "船上",
+        "dress code - end": "江湖"
       },
       "id": "539d94edc0bc8eab50c8339e7eb14cbb"
     },
@@ -1141,7 +1150,7 @@
         "title": "三等鹿鼎公、抚远大将军",
         "notes": "从天津到北京",
         "pointID": 3,
-        "dress code": "朝服"
+        "dress code": "船上，朝服"
       },
       "id": "c76c908ae3a0a126b108977a7a5a7a06"
     },
@@ -1361,7 +1370,7 @@
         "title": "",
         "notes": "",
         "pointID": 2,
-        "dress code": "亲贵"
+        "dress code": "江湖"
       },
       "id": "0f8332f3540a083f66da1b12adc3bb63"
     },
@@ -1383,7 +1392,7 @@
         "title": "",
         "notes": "于康熙第一次南巡（1684）前",
         "pointID": 30,
-        "dress code": "亲贵"
+        "dress code": "江湖"
       },
       "id": "80fbf2c758142917377ef866ba469a7a"
     }

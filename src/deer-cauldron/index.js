@@ -15,9 +15,11 @@ var map;
 var events;
 var locations;
 var worldBackground;
+var beijingAreas;
 var sortedPanelEvents = [];
 var chapterTimeline = [];
-var chapterRoutes = [];
+var historicalEvents = [];
+var eventRoutes = [];
 var routeTravelState = {
 	active: false,
 	toChapterIndex: null,
@@ -45,6 +47,7 @@ var WEI_DRESS_CODE_ASSETS = {
 	罗刹: '韦小宝-罗刹.png',
 	出征: '韦小宝-出征.png',
 	黄马褂: '韦小宝-黄马褂.png',
+	船上: '韦小宝-船上.png',
 };
 var LOCATION_ASSET_DIR = './assets/';
 var DEFAULT_LOCATION_TYPE = '小镇';
@@ -72,6 +75,15 @@ var travelCameraMoveTimeout = null;
 var locationByPointId = {};
 var tripEndpointPointIds = null;
 var LOCATION_MARKER_ZOOM_THRESHOLD = 6;
+var LOCATION_MARKER_COLLISION_PX = 40;
+var ISLAND_LOCATION_NAMES = ['神龙岛', '通吃岛'];
+var TIANJIN_TANGGU_COORDS = [117.657, 38.989];
+var TONGCHI_TO_BEIBU_SEA_WAYPOINTS = [
+	[124.3480223, 38.0258731],
+	[125.885206, 34.0559528],
+	[128.7599018, 34.6111209],
+	[129.9825667, 35.8469973],
+];
 var basemapStyle = {
 	style: 'mapbox://styles/mapbox/light-v11',
 	center: [112, 38],
@@ -81,6 +93,33 @@ var basemapStyle = {
 	language: 'zh-Hans',
 	worldview: 'CN',
 };
+
+function isValidEventFeature(feature) {
+	if (!feature || !feature.properties || !feature.geometry) return false;
+	if (!feature.geometry.coordinates || feature.geometry.coordinates.length < 2) return false;
+
+	var props = feature.properties;
+	if (props.chapter == null || String(props.chapter).trim() === '') return false;
+	if (props.pointID == null) return false;
+
+	if (props.segIndex == null) {
+		if (!props.segID) return false;
+		var derivedSegIndex = parseInt(String(props.segID).replace('seg', ''), 10);
+		if (isNaN(derivedSegIndex)) return false;
+	}
+
+	return true;
+}
+
+function normalizeEventsData() {
+	events.features = events.features.filter(isValidEventFeature);
+	events.features.forEach(function(feature) {
+		if (feature.properties.segIndex == null && feature.properties.segID) {
+			var segIndex = parseInt(String(feature.properties.segID).replace('seg', ''), 10);
+			if (!isNaN(segIndex)) feature.properties.segIndex = segIndex;
+		}
+	});
+}
 
 function eventSortKey(feature) {
 	var chapter = parseInt(feature.properties.chapter, 10) || 0;
@@ -135,6 +174,34 @@ function getLastEventForChapter(entry) {
 function getEventDressCode(feature) {
 	if (!feature || !feature.properties) return '';
 	return String(feature.properties['dress code'] || '').trim();
+}
+
+function getEventDressCodeEnd(feature) {
+	if (!feature || !feature.properties) return '';
+	return String(feature.properties['dress code - end'] || '').trim();
+}
+
+function parseDressCodeParts(dressCode) {
+	var raw = String(dressCode || '').trim();
+	if (!raw) return [];
+	return raw.split(/[，,]/).map(function(part) {
+		return part.trim();
+	}).filter(Boolean);
+}
+
+function getEventTravelDressCode(feature) {
+	var parts = parseDressCodeParts(getEventDressCode(feature));
+	if (parts.indexOf('船上') >= 0) return '船上';
+	return parts[0] || '';
+}
+
+function getEventArrivalDressCode(feature) {
+	var endCode = getEventDressCodeEnd(feature);
+	if (endCode) return endCode;
+
+	var parts = parseDressCodeParts(getEventDressCode(feature));
+	if (parts.length > 1) return parts[parts.length - 1];
+	return parts[0] || '';
 }
 
 function getWeiAssetForDressCode(dressCode) {
@@ -273,10 +340,79 @@ function setWeiMarkerCoords(coords) {
 	syncWeiMarkerPosition();
 }
 
-function buildTravelPath(from, to) {
+function concatPathCoords(first, second) {
+	if (!first || first.length < 2) return second ? second.slice() : [];
+	if (!second || second.length < 2) return first.slice();
+
+	var merged = first.slice();
+	var startIdx = coordsEqual(merged[merged.length - 1], second[0]) ? 1 : 0;
+	for (var i = startIdx; i < second.length; i += 1) {
+		merged.push(second[i]);
+	}
+	return merged;
+}
+
+function isIslandLocationName(name) {
+	return ISLAND_LOCATION_NAMES.indexOf(name) >= 0;
+}
+
+function buildWaypointTravelPath(from, waypoints, to) {
+	var points = [from].concat(
+		waypoints.map(function(waypoint) { return waypoint.slice(); })
+	).concat([to]);
+	var pathCoords = [];
+
+	for (var i = 0; i < points.length - 1; i += 1) {
+		var leg = buildLocationArcCoords(points[i], points[i + 1]);
+		pathCoords = concatPathCoords(
+			pathCoords,
+			leg || [points[i].slice(), points[i + 1].slice()]
+		);
+	}
+
+	return pathCoords;
+}
+
+function buildIslandTravelPath(from, to) {
+	return buildWaypointTravelPath(from, [TIANJIN_TANGGU_COORDS], to);
+}
+
+function buildTongchiToBeibuSeaPath(from, to) {
+	return buildWaypointTravelPath(from, TONGCHI_TO_BEIBU_SEA_WAYPOINTS, to);
+}
+
+function buildTravelPath(from, to, options) {
+	options = options || {};
+	var fromName = options.fromName || '';
+	var toName = options.toName || '';
+
+	if (fromName === '通吃岛' && toName === '北部海中') {
+		return buildTongchiToBeibuSeaPath(from, to);
+	}
+	if (fromName === '通吃岛' && toName === '台湾') {
+		var directArc = buildLocationArcCoords(from, to);
+		if (!directArc || directArc.length < 2) return [from.slice(), to.slice()];
+		return directArc;
+	}
+	if (
+		(isIslandLocationName(toName) && !isIslandLocationName(fromName)) ||
+		(isIslandLocationName(fromName) && !isIslandLocationName(toName))
+	) {
+		return buildIslandTravelPath(from, to);
+	}
+
 	var arcCoords = buildLocationArcCoords(from, to);
 	if (!arcCoords || arcCoords.length < 2) return [from.slice(), to.slice()];
 	return arcCoords;
+}
+
+function shouldSkipEventRoute(fromEvent, toEvent) {
+	if (!fromEvent || !toEvent || !fromEvent.properties || !toEvent.properties) return false;
+
+	var fromChapter = parseInt(fromEvent.properties.chapter, 10) || 0;
+	var toChapter = parseInt(toEvent.properties.chapter, 10) || 0;
+	// Chapter 1 is prologue — no travel line between it and later chapters.
+	return (fromChapter === 1) !== (toChapter === 1);
 }
 
 function slicePathToProgress(pathCoords, progress) {
@@ -352,8 +488,10 @@ function animateWeiMarker(pathCoords, duration, onComplete, travelMeta) {
 			weiMarkerAnimationId = requestAnimationFrame(frame);
 		} else {
 			weiMarkerAnimationId = null;
-			routeDisplayChapterIndex = selectedChapterIndex;
-			clearRouteTravel();
+			if (!travelMeta || !travelMeta.continueSequence) {
+				routeDisplayChapterIndex = selectedChapterIndex;
+				clearRouteTravel();
+			}
 			if (onComplete) onComplete();
 		}
 	}
@@ -361,11 +499,123 @@ function animateWeiMarker(pathCoords, duration, onComplete, travelMeta) {
 	weiMarkerAnimationId = requestAnimationFrame(frame);
 }
 
+function getEventsBetweenChapterEnds(prevIndex, nextIndex) {
+	var fromEvent = prevIndex >= 0 ? getLastEventForChapter(chapterTimeline[prevIndex]) : null;
+	var toEvent = getLastEventForChapter(chapterTimeline[nextIndex]);
+	if (!toEvent) return [];
+
+	var fromSeg = fromEvent && fromEvent.properties && fromEvent.properties.segIndex != null
+		? fromEvent.properties.segIndex
+		: -1;
+	var toSeg = toEvent.properties && toEvent.properties.segIndex != null
+		? toEvent.properties.segIndex
+		: -1;
+
+	return sortedPanelEvents.filter(function(event) {
+		var seg = event.properties && event.properties.segIndex != null
+			? event.properties.segIndex
+			: 0;
+		return seg > fromSeg && seg <= toSeg;
+	});
+}
+
+function buildChapterTravelSegments(prevIndex, nextIndex) {
+	var eventsChain = getEventsBetweenChapterEnds(prevIndex, nextIndex);
+	if (!eventsChain.length) return [];
+
+	var fromEvent = prevIndex >= 0 ? getLastEventForChapter(chapterTimeline[prevIndex]) : null;
+	var segments = [];
+	var prev = fromEvent;
+
+	eventsChain.forEach(function(toEvent) {
+		if (shouldSkipEventRoute(prev, toEvent)) {
+			prev = toEvent;
+			return;
+		}
+
+		var fromCoords = prev && prev.geometry && prev.geometry.coordinates
+			? prev.geometry.coordinates
+			: (toEvent.geometry ? toEvent.geometry.coordinates : null);
+		var toCoords = toEvent.geometry && toEvent.geometry.coordinates
+			? toEvent.geometry.coordinates
+			: null;
+		if (!fromCoords || !toCoords) {
+			prev = toEvent;
+			return;
+		}
+
+		var pathCoords = null;
+		if (!coordsEqual(fromCoords, toCoords)) {
+			pathCoords = buildTravelPath(fromCoords, toCoords, {
+				fromName: prev ? prev.properties.name : '',
+				toName: toEvent.properties.name,
+			});
+		}
+
+		segments.push({
+			fromEvent: prev,
+			toEvent: toEvent,
+			pathCoords: pathCoords,
+			travelDressCode: getEventTravelDressCode(toEvent),
+			arrivalDressCode: getEventArrivalDressCode(toEvent),
+		});
+		prev = toEvent;
+	});
+
+	return segments;
+}
+
+function animateWeiMarkerSequence(segments, onComplete, travelMeta) {
+	cancelWeiMarkerAnimation();
+	if (!segments.length) {
+		if (onComplete) onComplete();
+		return;
+	}
+
+	var segmentIndex = 0;
+
+	function playNextSegment() {
+		while (segmentIndex < segments.length) {
+			var segment = segments[segmentIndex];
+			segmentIndex += 1;
+
+			if (!segment.pathCoords || segment.pathCoords.length < 2) {
+				setWeiMarkerDressCode(segment.arrivalDressCode);
+				setWeiMarkerVisible(true);
+				if (segment.toEvent && segment.toEvent.geometry) {
+					setWeiMarkerCoords(segment.toEvent.geometry.coordinates);
+				}
+				continue;
+			}
+
+			var duration = getTravelDuration(segment.pathCoords);
+			var isLastSegment = segmentIndex >= segments.length;
+			setWeiMarkerDressCode(segment.travelDressCode);
+			animateWeiMarker(segment.pathCoords, duration, function() {
+				setWeiMarkerDressCode(segment.arrivalDressCode);
+				playNextSegment();
+			}, Object.assign({}, travelMeta, {
+				fromPointId: segment.fromEvent ? segment.fromEvent.properties.pointID : null,
+				toPointId: segment.toEvent ? segment.toEvent.properties.pointID : null,
+				continueSequence: !isLastSegment,
+			}));
+			return;
+		}
+
+		routeDisplayChapterIndex = selectedChapterIndex;
+		clearRouteTravel();
+		if (onComplete) onComplete();
+	}
+
+	playNextSegment();
+}
+
 function updateWeiMarkerForChapter(prevIndex, nextIndex, options) {
 	options = options || {};
 	cancelWeiMarkerAnimation();
 
-	var nextDressCode = getEventDressCode(getLastEventForChapter(chapterTimeline[nextIndex]));
+	var nextEvent = getLastEventForChapter(chapterTimeline[nextIndex]);
+	var nextDressCode = getEventArrivalDressCode(nextEvent);
 
 	function finish() {
 		setWeiMarkerDressCode(nextDressCode);
@@ -394,15 +644,8 @@ function updateWeiMarkerForChapter(prevIndex, nextIndex, options) {
 		return;
 	}
 
-	var fromCoords = null;
-	if (prevIndex >= 0) {
-		fromCoords = getChapterEndCoords(prevIndex);
-	}
-	if (!fromCoords) {
-		fromCoords = toCoords.slice();
-	}
-
-	if (fromCoords[0] === toCoords[0] && fromCoords[1] === toCoords[1]) {
+	var segments = buildChapterTravelSegments(prevIndex, nextIndex);
+	if (!segments.length) {
 		setWeiMarkerDressCode(nextDressCode);
 		setWeiMarkerVisible(true);
 		setWeiMarkerCoords(toCoords);
@@ -411,11 +654,20 @@ function updateWeiMarkerForChapter(prevIndex, nextIndex, options) {
 		return;
 	}
 
-	var pathCoords = buildTravelPath(fromCoords, toCoords);
-	animateWeiMarker(pathCoords, getTravelDuration(pathCoords), finish, {
+	var hasMovement = segments.some(function(segment) {
+		return segment.pathCoords && segment.pathCoords.length >= 2;
+	});
+	if (!hasMovement) {
+		setWeiMarkerDressCode(nextDressCode);
+		setWeiMarkerVisible(true);
+		setWeiMarkerCoords(toCoords);
+		clearPendingRouteTravel();
+		finish();
+		return;
+	}
+
+	animateWeiMarkerSequence(segments, finish, {
 		toChapterIndex: nextIndex,
-		fromPointId: getChapterEndPointId(prevIndex),
-		toPointId: getChapterEndPointId(nextIndex),
 	});
 }
 
@@ -425,6 +677,255 @@ function setupWeiMarkerSync() {
 	ensureWeiMarkerOverlay();
 	map.on('move', syncWeiMarkerPosition);
 	map.on('resize', syncWeiMarkerPosition);
+}
+
+function getChapterTimelineIndex(chapterNum) {
+	for (var i = 0; i < chapterTimeline.length; i += 1) {
+		if (getChapterNumeric(chapterTimeline[i]) === chapterNum) return i;
+	}
+	return -1;
+}
+
+function parseHistoricalEventsTsv(text) {
+	var lines = String(text || '').trim().split('\n');
+	if (lines.length < 2) return [];
+
+	return lines.slice(1).map(function(line) {
+		var cols = line.split('\t');
+		return {
+			name: cols[0] || '',
+			time: cols[1] || '',
+			summary: cols[2] || '',
+			chapter: parseInt(cols[3], 10) || 0,
+			tags: cols[4] || '',
+		};
+	}).filter(function(entry) {
+		return entry.name && entry.chapter > 0;
+	});
+}
+
+function getTimelineEventShift(eventIndex, totalCount) {
+	if (totalCount <= 1) return 0;
+	return (eventIndex - (totalCount - 1) / 2) * 5;
+}
+
+function groupBookEventsByChapter() {
+	var byChapter = new Map();
+	sortedPanelEvents.forEach(function(feature) {
+		var chapter = feature.properties.chapter || '0';
+		if (!byChapter.has(chapter)) byChapter.set(chapter, []);
+		byChapter.get(chapter).push(feature);
+	});
+	return byChapter;
+}
+
+var TIMELINE_TOOLTIP_PADDING = 8;
+var TIMELINE_TOOLTIP_GAP = 8;
+
+function getTimelineEventTooltip(button) {
+	var tooltip = button._timelineTooltip;
+	if (tooltip && !tooltip.isConnected) {
+		tooltip = button.querySelector('.timeline-event__tooltip');
+		button._timelineTooltip = tooltip;
+	}
+	return tooltip || null;
+}
+
+function clearTimelineEventTooltipStyles(tooltip) {
+	if (!tooltip) return;
+	tooltip.classList.remove('is-positioned', 'is-visible');
+	tooltip.style.left = '';
+	tooltip.style.top = '';
+	tooltip.style.right = '';
+	tooltip.style.bottom = '';
+	tooltip.style.transform = '';
+	tooltip.style.maxHeight = '';
+	tooltip.style.opacity = '';
+	tooltip.style.visibility = '';
+}
+
+function restoreTimelineEventTooltip(tooltip, button) {
+	if (!tooltip || !button) return;
+	clearTimelineEventTooltipStyles(tooltip);
+	if (tooltip.parentNode !== button) {
+		button.appendChild(tooltip);
+	}
+}
+
+function hideTimelineEventTooltip(button) {
+	if (!button) return;
+	var tooltip = getTimelineEventTooltip(button);
+	button.classList.remove('is-tooltip-visible');
+	restoreTimelineEventTooltip(tooltip, button);
+}
+
+function positionTimelineEventTooltip(button) {
+	var tooltip = getTimelineEventTooltip(button);
+	if (!tooltip) return;
+
+	restoreTimelineEventTooltip(tooltip, button);
+	document.body.appendChild(tooltip);
+	tooltip.classList.add('is-positioned');
+	tooltip.style.left = '-9999px';
+	tooltip.style.top = '0';
+
+	var isHistorical = button.classList.contains('timeline-event--historical');
+	var anchor = button.querySelector('.timeline-event__mark') || button;
+	var anchorRect = anchor.getBoundingClientRect();
+	var viewportWidth = window.innerWidth;
+	var viewportHeight = window.innerHeight;
+	var pad = TIMELINE_TOOLTIP_PADDING;
+	var gap = TIMELINE_TOOLTIP_GAP;
+	var maxHeight = Math.min(256, Math.max(96, viewportHeight - pad * 2));
+
+	tooltip.style.maxHeight = maxHeight + 'px';
+
+	var tooltipRect = tooltip.getBoundingClientRect();
+	var left = anchorRect.left + anchorRect.width / 2 - tooltipRect.width / 2;
+	left = Math.max(pad, Math.min(left, viewportWidth - tooltipRect.width - pad));
+
+	var top;
+	if (isHistorical) {
+		top = anchorRect.top - tooltipRect.height - gap;
+		if (top < pad) {
+			top = anchorRect.bottom + gap;
+		}
+	} else {
+		top = anchorRect.bottom + gap;
+		if (top + tooltipRect.height > viewportHeight - pad) {
+			top = anchorRect.top - tooltipRect.height - gap;
+		}
+	}
+	top = Math.max(pad, Math.min(top, viewportHeight - tooltipRect.height - pad));
+
+	tooltip.style.left = left + 'px';
+	tooltip.style.top = top + 'px';
+	tooltip.style.opacity = '1';
+	tooltip.style.visibility = 'visible';
+	tooltip.classList.add('is-visible');
+	button.classList.add('is-tooltip-visible');
+}
+
+function cleanupPortaledTimelineTooltips() {
+	document.querySelectorAll('body > .timeline-event__tooltip').forEach(function(tooltip) {
+		tooltip.remove();
+	});
+}
+
+function setupTimelineEventTooltip(button) {
+	button.addEventListener('mouseenter', function() {
+		positionTimelineEventTooltip(button);
+	});
+	button.addEventListener('mouseleave', function() {
+		hideTimelineEventTooltip(button);
+	});
+	button.addEventListener('focus', function() {
+		positionTimelineEventTooltip(button);
+	});
+	button.addEventListener('blur', function() {
+		hideTimelineEventTooltip(button);
+	});
+}
+
+function setupTimelineTooltipContainers() {
+	['timeline__historical-events', 'timeline__book-events'].forEach(function(containerId) {
+		var container = document.getElementById(containerId);
+		if (!container || container._timelineTooltipDelegationReady) return;
+		container._timelineTooltipDelegationReady = true;
+
+		container.addEventListener('mouseover', function(event) {
+			var button = event.target.closest('.timeline-event');
+			if (!button || !container.contains(button)) return;
+			positionTimelineEventTooltip(button);
+		});
+
+		container.addEventListener('mouseout', function(event) {
+			var button = event.target.closest('.timeline-event');
+			if (!button || !container.contains(button)) return;
+			var related = event.relatedTarget;
+			if (related && button.contains(related)) return;
+			hideTimelineEventTooltip(button);
+		});
+	});
+}
+
+function updateVisibleTimelineTooltips() {
+	document.querySelectorAll('.timeline-event.is-tooltip-visible').forEach(function(button) {
+		positionTimelineEventTooltip(button);
+	});
+}
+
+function createTimelineEventButton(options) {
+	var button = document.createElement('button');
+	button.type = 'button';
+	button.className = 'timeline-event timeline-event--' + options.kind;
+	button.dataset.chapterIndex = String(options.chapterIndex);
+	button.style.left = getTimelinePositionPercent(options.chapterIndex) + '%';
+	button.style.setProperty('--timeline-event-shift', getTimelineEventShift(options.eventIndex, options.totalCount) + 'px');
+	button.setAttribute('aria-label', options.ariaLabel);
+
+	var mark = document.createElement('span');
+	mark.className = 'timeline-event__mark';
+	mark.setAttribute('aria-hidden', 'true');
+	button.appendChild(mark);
+
+	var tooltip = document.createElement('span');
+	tooltip.className = 'timeline-event__tooltip';
+	tooltip.setAttribute('role', 'tooltip');
+	tooltip.innerHTML = options.tooltipHtml;
+	button.appendChild(tooltip);
+	button._timelineTooltip = tooltip;
+
+	button.addEventListener('click', function() {
+		pauseTimelineAnimation();
+		setSelectedChapterIndex(options.chapterIndex, { force: true });
+	});
+
+	setupTimelineEventTooltip(button);
+	return button;
+}
+
+function buildHistoricalEventTooltipHtml(entry) {
+	var html = '<strong class="timeline-event__title">' + entry.name + '</strong>';
+	if (entry.time) {
+		html += '<span class="timeline-event__meta">' + entry.time + '</span>';
+	}
+	if (entry.summary) {
+		html += '<span class="timeline-event__desc">' + entry.summary + '</span>';
+	}
+	if (entry.tags) {
+		html += '<span class="timeline-event__meta">' + entry.tags + '</span>';
+	}
+	return html;
+}
+
+function buildBookEventTooltipHtml(feature, chapterLabel) {
+	var props = feature.properties || {};
+	var html = '<strong class="timeline-event__title">' + (props.name || chapterLabel) + '</strong>';
+	html += '<span class="timeline-event__meta">' + chapterLabel + '</span>';
+	if (props.event) {
+		html += '<span class="timeline-event__desc">' + props.event + '</span>';
+	}
+	return html;
+}
+
+function updateTimelineEventPositions(container) {
+	if (!container) return;
+	Array.prototype.forEach.call(container.querySelectorAll('.timeline-event'), function(button) {
+		var index = Number(button.dataset.chapterIndex);
+		if (isNaN(index)) return;
+		button.style.left = getTimelinePositionPercent(index) + '%';
+	});
+}
+
+function updateTimelineEventStates(container) {
+	if (!container) return;
+	Array.prototype.forEach.call(container.querySelectorAll('.timeline-event'), function(button) {
+		var index = Number(button.dataset.chapterIndex);
+		if (isNaN(index)) return;
+		button.classList.toggle('is-current', index === selectedChapterIndex);
+		button.classList.toggle('is-past', index <= selectedChapterIndex);
+	});
 }
 
 function getTimelineThumbSizePx(wrap) {
@@ -471,15 +972,8 @@ function updateTimelinePositions() {
 		});
 	}
 
-	var eventsEl = document.getElementById('timeline__events');
-	if (eventsEl) {
-		Array.prototype.forEach.call(eventsEl.querySelectorAll('.timeline-event'), function(button) {
-			var index = Number(button.dataset.chapterIndex);
-			if (isNaN(index)) return;
-			button.style.left = getTimelinePositionPercent(index) + '%';
-		});
-	}
-
+	updateTimelineEventPositions(document.getElementById('timeline__historical-events'));
+	updateTimelineEventPositions(document.getElementById('timeline__book-events'));
 	updateTimelineProgress();
 }
 
@@ -513,47 +1007,58 @@ function renderTimelineTicks() {
 	});
 }
 
-function buildChapterTooltipHtml(entry) {
-	var html = '<strong class="timeline-event__year">' + entry.label + '</strong>';
-	entry.features.forEach(function(feature) {
-		html += '<div class="timeline-chapter-event">';
-		html += '<span class="timeline-event__name">' + feature.properties.name + '</span>';
-		html += '<span class="timeline-event__desc">' + feature.properties.event + '</span>';
-		html += '</div>';
-	});
-	return html;
-}
-
-function renderTimelineChapters() {
-	var eventsEl = document.getElementById('timeline__events');
+function renderTimelineHistoricalEvents() {
+	var eventsEl = document.getElementById('timeline__historical-events');
 	if (!eventsEl) return;
 
+	cleanupPortaledTimelineTooltips();
 	eventsEl.innerHTML = '';
-	chapterTimeline.forEach(function(entry) {
-		var button = document.createElement('button');
-		button.type = 'button';
-		button.className = 'timeline-event';
-		button.dataset.chapterIndex = String(entry.index);
-		button.style.left = getTimelinePositionPercent(entry.index) + '%';
-		button.setAttribute('aria-label', entry.label);
+	var byChapter = new Map();
+	historicalEvents.forEach(function(entry) {
+		var chapterKey = String(entry.chapter);
+		if (!byChapter.has(chapterKey)) byChapter.set(chapterKey, []);
+		byChapter.get(chapterKey).push(entry);
+	});
 
-		var mark = document.createElement('span');
-		mark.className = 'timeline-event__mark';
-		mark.setAttribute('aria-hidden', 'true');
-		button.appendChild(mark);
+	byChapter.forEach(function(entries, chapterKey) {
+		var chapterIndex = getChapterTimelineIndex(parseInt(chapterKey, 10));
+		if (chapterIndex < 0) return;
 
-		var tooltip = document.createElement('span');
-		tooltip.className = 'timeline-event__tooltip';
-		tooltip.setAttribute('role', 'tooltip');
-		tooltip.innerHTML = buildChapterTooltipHtml(entry);
-		button.appendChild(tooltip);
-
-		button.addEventListener('click', function() {
-			pauseTimelineAnimation();
-			setSelectedChapterIndex(entry.index, { force: true });
+		entries.forEach(function(entry, eventIndex) {
+			eventsEl.appendChild(createTimelineEventButton({
+				kind: 'historical',
+				chapterIndex: chapterIndex,
+				eventIndex: eventIndex,
+				totalCount: entries.length,
+				ariaLabel: entry.name,
+				tooltipHtml: buildHistoricalEventTooltipHtml(entry),
+			}));
 		});
+	});
+}
 
-		eventsEl.appendChild(button);
+function renderTimelineBookEvents() {
+	var eventsEl = document.getElementById('timeline__book-events');
+	if (!eventsEl) return;
+
+	cleanupPortaledTimelineTooltips();
+	eventsEl.innerHTML = '';
+	groupBookEventsByChapter().forEach(function(features, chapterKey) {
+		var chapterIndex = getChapterTimelineIndex(parseInt(chapterKey, 10));
+		if (chapterIndex < 0) return;
+
+		var chapterLabel = getChapterLabel(chapterKey);
+		features.forEach(function(feature, eventIndex) {
+			var props = feature.properties || {};
+			eventsEl.appendChild(createTimelineEventButton({
+				kind: 'book',
+				chapterIndex: chapterIndex,
+				eventIndex: eventIndex,
+				totalCount: features.length,
+				ariaLabel: (props.name || chapterLabel) + '：' + (props.event || ''),
+				tooltipHtml: buildBookEventTooltipHtml(feature, chapterLabel),
+			}));
+		});
 	});
 }
 
@@ -563,14 +1068,8 @@ function updateTimelineUi() {
 		label.textContent = chapterTimeline[selectedChapterIndex].label;
 	}
 
-	var eventsEl = document.getElementById('timeline__events');
-	if (eventsEl) {
-		Array.prototype.forEach.call(eventsEl.querySelectorAll('.timeline-event'), function(button) {
-			var index = Number(button.dataset.chapterIndex);
-			button.classList.toggle('is-current', index === selectedChapterIndex);
-		});
-	}
-
+	updateTimelineEventStates(document.getElementById('timeline__historical-events'));
+	updateTimelineEventStates(document.getElementById('timeline__book-events'));
 	updateTimelineTickStates();
 	updateTimelineControls();
 	updateTimelineProgress();
@@ -579,14 +1078,37 @@ function updateTimelineUi() {
 function getChapterTravel(prevIndex, nextIndex) {
 	if (!shouldShowWeiMarkerAtIndex(nextIndex)) return null;
 
-	var fromCoords = prevIndex >= 0 ? getChapterEndCoords(prevIndex) : null;
-	var toCoords = getChapterEndCoords(nextIndex);
-	if (!fromCoords || !toCoords || coordsEqual(fromCoords, toCoords)) return null;
+	var segments = buildChapterTravelSegments(prevIndex, nextIndex);
+	if (!segments.length) return null;
+
+	var fromEvent = prevIndex >= 0 ? getLastEventForChapter(chapterTimeline[prevIndex]) : null;
+	var lastSegment = segments[segments.length - 1];
+	var fromCoords = fromEvent && fromEvent.geometry ? fromEvent.geometry.coordinates : null;
+	var toCoords = lastSegment.toEvent && lastSegment.toEvent.geometry
+		? lastSegment.toEvent.geometry.coordinates
+		: null;
+	if (!fromCoords || !toCoords) return null;
+
+	var hasMovement = segments.some(function(segment) {
+		return segment.pathCoords && segment.pathCoords.length >= 2;
+	});
+	if (!hasMovement && coordsEqual(fromCoords, toCoords)) return null;
+
+	var pathCoords = [];
+	segments.forEach(function(segment) {
+		if (segment.pathCoords && segment.pathCoords.length >= 2) {
+			pathCoords = concatPathCoords(pathCoords, segment.pathCoords);
+		}
+	});
+	if (!pathCoords.length) {
+		pathCoords = [fromCoords.slice(), toCoords.slice()];
+	}
 
 	return {
+		segments: segments,
 		fromCoords: fromCoords,
 		toCoords: toCoords,
-		pathCoords: buildTravelPath(fromCoords, toCoords),
+		pathCoords: pathCoords,
 	};
 }
 
@@ -602,8 +1124,9 @@ function cancelTravelCameraMove() {
 	if (map) map.stop();
 }
 
-function flyToTravelPath(fromCoords, toCoords, options, callback) {
+function flyToTravelPath(fromCoords, toCoords, options, callback, travelNames, pathCoordsOverride) {
 	options = options || {};
+	travelNames = travelNames || {};
 	if (!map) {
 		if (callback) callback();
 		return;
@@ -611,7 +1134,10 @@ function flyToTravelPath(fromCoords, toCoords, options, callback) {
 
 	cancelTravelCameraMove();
 
-	var pathCoords = buildTravelPath(fromCoords, toCoords);
+	var pathCoords = pathCoordsOverride || buildTravelPath(fromCoords, toCoords, {
+		fromName: travelNames.fromName,
+		toName: travelNames.toName,
+	});
 	var line = turf.lineString(pathCoords.length >= 2 ? pathCoords : [fromCoords, toCoords]);
 	var bbox = turf.bbox(line);
 	var distance = turf.length(line, { units: 'kilometers' });
@@ -715,13 +1241,19 @@ function setSelectedChapterIndex(index, options) {
 	}
 
 	if (travel) {
-		flyToTravelPath(travel.fromCoords, travel.toCoords, options, startWeiMarker);
+		var travelFromEvent = prevIndex >= 0 ? getLastEventForChapter(chapterTimeline[prevIndex]) : null;
+		var travelToEvent = getLastEventForChapter(chapterTimeline[nextIndex]);
+		flyToTravelPath(travel.fromCoords, travel.toCoords, options, startWeiMarker, {
+			fromName: travelFromEvent ? travelFromEvent.properties.name : '',
+			toName: travelToEvent ? travelToEvent.properties.name : '',
+		}, travel.pathCoords);
 	} else {
 		if (lastEvent) setActiveEvent(lastEvent.id, options);
 		startWeiMarker();
 	}
 
 	updateRouteLayers();
+	updateLocationMarkersVisibility();
 	updateTimelineUi();
 }
 
@@ -807,9 +1339,10 @@ function refreshTimeline() {
 	}
 
 	renderTimelineTicks();
-	renderTimelineChapters();
+	renderTimelineHistoricalEvents();
+	renderTimelineBookEvents();
 	updateTimelinePositions();
-	buildChapterRoutes();
+	buildEventRoutes();
 	updateRouteLayers();
 	updateTimelineUi();
 }
@@ -821,6 +1354,7 @@ function setupTimeline() {
 	var playBtn = document.getElementById('timeline__play');
 
 	refreshTimeline();
+	setupTimelineTooltipContainers();
 
 	if (slider) {
 		slider.addEventListener('input', function() {
@@ -838,7 +1372,10 @@ function setupTimeline() {
 
 	window.addEventListener('resize', function() {
 		window.clearTimeout(setupTimeline._resizeTimer);
-		setupTimeline._resizeTimer = window.setTimeout(updateTimelinePositions, 100);
+		setupTimeline._resizeTimer = window.setTimeout(function() {
+			updateTimelinePositions();
+			updateVisibleTimelineTooltips();
+		}, 100);
 	});
 
 	document.addEventListener('keydown', function(event) {
@@ -858,7 +1395,9 @@ function setupTimeline() {
 
 function initializeTimeline() {
 	if (!chapterTimeline.length) return;
-	setSelectedChapterIndex(0, { force: true, instant: true });
+	var startIndex = getChapterTimelineIndex(WEI_START_CHAPTER);
+	if (startIndex < 0) startIndex = 0;
+	setSelectedChapterIndex(startIndex, { force: true, instant: true });
 }
 
 function getArcCurveOffset(distanceKm) {
@@ -953,20 +1492,28 @@ function buildEventArcCoords(from, to) {
 	return buildLocationArcCoords(from, to);
 }
 
-function buildChapterRoutes() {
+function buildEventRoutes() {
 	locationArcCache = {};
-	chapterRoutes = [];
+	eventRoutes = [];
 
-	for (var i = 1; i < chapterTimeline.length; i += 1) {
-		var fromCoords = getChapterEndCoords(i - 1);
-		var toCoords = getChapterEndCoords(i);
+	for (var i = 1; i < sortedPanelEvents.length; i += 1) {
+		var fromEvent = sortedPanelEvents[i - 1];
+		var toEvent = sortedPanelEvents[i];
+		var fromCoords = fromEvent.geometry && fromEvent.geometry.coordinates;
+		var toCoords = toEvent.geometry && toEvent.geometry.coordinates;
 		if (!fromCoords || !toCoords || coordsEqual(fromCoords, toCoords)) continue;
+		if (shouldSkipEventRoute(fromEvent, toEvent)) continue;
 
-		var pathCoords = buildTravelPath(fromCoords, toCoords);
+		var pathCoords = buildTravelPath(fromCoords, toCoords, {
+			fromName: fromEvent.properties.name,
+			toName: toEvent.properties.name,
+		});
 		if (!pathCoords || pathCoords.length < 2) continue;
 
-		chapterRoutes.push({
-			toChapterIndex: i,
+		var toChapter = parseInt(toEvent.properties.chapter, 10) || 0;
+		eventRoutes.push({
+			toSegIndex: toEvent.properties.segIndex != null ? toEvent.properties.segIndex : i,
+			toChapterIndex: getChapterTimelineIndex(toChapter),
 			coordinates: pathCoords,
 		});
 	}
@@ -976,30 +1523,21 @@ function emptyFeatureCollection() {
 	return { type: 'FeatureCollection', features: [] };
 }
 
-function getCompletedChapterCutoff() {
-	if (routeTravelState.active && routeTravelState.toChapterIndex != null) {
-		return routeTravelState.toChapterIndex - 1;
-	}
-	return routeDisplayChapterIndex;
-}
-
-function getFutureChapterStart() {
-	if (routeTravelState.active && routeTravelState.toChapterIndex != null) {
-		if (routeTravelState.progress <= 0) {
-			return routeTravelState.toChapterIndex;
-		}
-		return routeTravelState.toChapterIndex + 1;
-	}
-	return routeDisplayChapterIndex + 1;
+function getRouteDisplayCutoffSegIndex() {
+	var entry = chapterTimeline[routeDisplayChapterIndex];
+	var lastEvent = getLastEventForChapter(entry);
+	if (!lastEvent || !lastEvent.properties) return -1;
+	if (lastEvent.properties.segIndex == null) return -1;
+	return lastEvent.properties.segIndex;
 }
 
 function getCompletedRoutesGeojson() {
-	var cutoff = getCompletedChapterCutoff();
+	var cutoff = getRouteDisplayCutoffSegIndex();
 	return {
 		type: 'FeatureCollection',
-		features: chapterRoutes
+		features: eventRoutes
 			.filter(function(route) {
-				return route.toChapterIndex <= cutoff;
+				return route.toSegIndex <= cutoff;
 			})
 			.map(function(route) {
 				return {
@@ -1009,6 +1547,7 @@ function getCompletedRoutesGeojson() {
 						coordinates: route.coordinates,
 					},
 					properties: {
+						toSegIndex: route.toSegIndex,
 						toChapterIndex: route.toChapterIndex,
 					},
 				};
@@ -1017,12 +1556,12 @@ function getCompletedRoutesGeojson() {
 }
 
 function getFutureRoutesGeojson() {
-	var start = getFutureChapterStart();
+	var cutoff = getRouteDisplayCutoffSegIndex();
 	return {
 		type: 'FeatureCollection',
-		features: chapterRoutes
+		features: eventRoutes
 			.filter(function(route) {
-				return route.toChapterIndex >= start;
+				return route.toSegIndex > cutoff;
 			})
 			.map(function(route) {
 				return {
@@ -1032,6 +1571,7 @@ function getFutureRoutesGeojson() {
 						coordinates: route.coordinates,
 					},
 					properties: {
+						toSegIndex: route.toSegIndex,
 						toChapterIndex: route.toChapterIndex,
 					},
 				};
@@ -1113,6 +1653,28 @@ function clearTripEndpointPointIds() {
 	tripEndpointPointIds = null;
 }
 
+function getLocationDebutChapter(feature) {
+	if (!feature || !feature.properties) return 1;
+	var raw = feature.properties.debut;
+	if (raw === '' || raw == null) return 1;
+	var value = parseInt(raw, 10);
+	return isNaN(value) ? 1 : value;
+}
+
+function getSelectedChapterNumber() {
+	var entry = chapterTimeline[selectedChapterIndex];
+	return getChapterNumeric(entry);
+}
+
+function isLocationRevealedByDebut(feature) {
+	return getSelectedChapterNumber() >= getLocationDebutChapter(feature);
+}
+
+function isTripEndpointLocation(feature) {
+	var pointID = feature && feature.properties && feature.properties.pointID;
+	return !!(tripEndpointPointIds && pointID != null && tripEndpointPointIds.has(pointID));
+}
+
 function isLocationMarkerVisible(featureOrPointId) {
 	var feature = typeof featureOrPointId === 'object'
 		? featureOrPointId
@@ -1120,13 +1682,76 @@ function isLocationMarkerVisible(featureOrPointId) {
 	if (!feature) return false;
 
 	if (isCriticalLocation(feature)) return true;
+	if (!isLocationRevealedByDebut(feature) && !isTripEndpointLocation(feature)) return false;
 	if (map && map.getZoom() > LOCATION_MARKER_ZOOM_THRESHOLD) return true;
+	return isTripEndpointLocation(feature);
+}
 
-	var pointID = feature.properties && feature.properties.pointID;
-	if (tripEndpointPointIds && pointID != null && tripEndpointPointIds.has(pointID)) {
-		return true;
+function getLocationLngLat(feature) {
+	return feature && feature.geometry && feature.geometry.coordinates
+		? feature.geometry.coordinates
+		: null;
+}
+
+function distanceMeters(a, b) {
+	var toRad = Math.PI / 180;
+	var dLat = (b[1] - a[1]) * toRad;
+	var dLon = (b[0] - a[0]) * toRad;
+	var lat1 = a[1] * toRad;
+	var lat2 = b[1] * toRad;
+	var sinDLat = Math.sin(dLat / 2);
+	var sinDLon = Math.sin(dLon / 2);
+	var h = sinDLat * sinDLat + Math.cos(lat1) * Math.cos(lat2) * sinDLon * sinDLon;
+	return 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+function markerSeparationMeters(zoom, lat) {
+	var metersPerPixel = 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom);
+	return LOCATION_MARKER_COLLISION_PX * metersPerPixel;
+}
+
+function locationMarkerPriority(feature) {
+	if (isTripEndpointLocation(feature)) return 1000;
+	if (!isCriticalLocation(feature)) return 100;
+	var name = feature.properties && feature.properties.name;
+	if (name === '神龙岛') return 900;
+	if (name === '通吃岛') return 850;
+	return 700;
+}
+
+function isTooCloseToShownMarkers(feature, shownFeatures, zoom) {
+	var coords = getLocationLngLat(feature);
+	if (!coords) return false;
+	var minSep = markerSeparationMeters(zoom, coords[1]);
+	for (var i = 0; i < shownFeatures.length; i++) {
+		var other = getLocationLngLat(shownFeatures[i]);
+		if (!other) continue;
+		if (distanceMeters(coords, other) < minSep) return true;
 	}
 	return false;
+}
+
+function pickNonCollidingLocations(candidates, zoom) {
+	var sorted = candidates.slice().sort(function(a, b) {
+		return locationMarkerPriority(b) - locationMarkerPriority(a);
+	});
+	var shown = [];
+	sorted.forEach(function(feature) {
+		if (isTripEndpointLocation(feature) || !isTooCloseToShownMarkers(feature, shown, zoom)) {
+			shown.push(feature);
+		}
+	});
+	return shown;
+}
+
+function getVisibleCriticalLocations() {
+	var zoom = map ? map.getZoom() : 0;
+	return pickNonCollidingLocations(
+		locations.features.filter(function(feature) {
+			return isCriticalLocation(feature);
+		}),
+		zoom
+	);
 }
 
 function getLocationType(feature) {
@@ -1181,7 +1806,7 @@ function getLocationIconLayout(iconSize) {
 	return {
 		'icon-image': ['get', 'iconId'],
 		'icon-size': iconSize,
-		'icon-anchor': 'bottom',
+		'icon-anchor': 'center',
 		'icon-allow-overlap': true,
 		'icon-ignore-placement': true,
 	};
@@ -1208,7 +1833,7 @@ function getLocationLabelPaint(opacity) {
 		'text-halo-width': 2,
 		'text-opacity': [
 			'case',
-			['all', ['==', ['get', 'name'], '通吃岛'], ['<', ['zoom'], 7]],
+			['<', ['zoom'], ['coalesce', ['to-number', ['get', 'labelMinZoom']], 0]],
 			0,
 			baseOpacity,
 		],
@@ -1254,7 +1879,7 @@ function loadLocationIconImages(callback) {
 function getCriticalLocationsGeojson() {
 	return {
 		type: 'FeatureCollection',
-		features: locations.features.filter(isCriticalLocation),
+		features: getVisibleCriticalLocations(),
 	};
 }
 
@@ -1264,17 +1889,26 @@ function updateActiveLayers() {
 }
 
 function getVisibleNonCriticalLocationsGeojson() {
+	var zoom = map ? map.getZoom() : 0;
+	var shown = getVisibleCriticalLocations();
+	var candidates = locations.features.filter(function(feature) {
+		if (isCriticalLocation(feature)) return false;
+		return isLocationMarkerVisible(feature);
+	});
+
 	return {
 		type: 'FeatureCollection',
-		features: locations.features.filter(function(feature) {
-			if (isCriticalLocation(feature)) return false;
-			return isLocationMarkerVisible(feature);
+		features: pickNonCollidingLocations(shown.concat(candidates), zoom).filter(function(feature) {
+			return !isCriticalLocation(feature);
 		}),
 	};
 }
 
 function updateLocationMarkersVisibility() {
 	if (!map || !map.isStyleLoaded()) return;
+	if (map.getSource('schools')) {
+		map.getSource('schools').setData(getCriticalLocationsGeojson());
+	}
 	if (map.getSource('locations-non-key')) {
 		map.getSource('locations-non-key').setData(getVisibleNonCriticalLocationsGeojson());
 	}
@@ -1336,7 +1970,7 @@ function initMapContent() {
 	if (mapContentSetupPending) return;
 	mapContentSetupPending = true;
 	filterBasemapLabels();
-	buildChapterRoutes();
+	buildEventRoutes();
 	loadLocationIconImages(function() {
 		addMapLayers();
 		finishMapLayerSetup();
@@ -1388,6 +2022,7 @@ function ensureLayer(layer, beforeId) {
 
 function addMapLayers() {
 		ensureGeojsonSource('world-1650', worldBackground);
+		ensureGeojsonSource('beijing-areas', beijingAreas);
 		ensureGeojsonSource('routes-future', getFutureRoutesGeojson());
 		ensureGeojsonSource('routes-completed', getCompletedRoutesGeojson());
 		ensureGeojsonSource('routes-active', getActiveRouteGeojson());
@@ -1412,6 +2047,52 @@ function addMapLayers() {
 				'line-color': '#8b7355',
 				'line-opacity': 0.7,
 				'line-width': 0.8,
+			},
+		});
+
+		ensureLayer({
+			id: 'beijing-city-fill',
+			type: 'fill',
+			source: 'beijing-areas',
+			filter: ['==', ['get', 'name'], '北京城'],
+			paint: {
+				'fill-color': '#b8a48a',
+				'fill-opacity': 0.35,
+			},
+		});
+
+		ensureLayer({
+			id: 'beijing-city-outline',
+			type: 'line',
+			source: 'beijing-areas',
+			filter: ['==', ['get', 'name'], '北京城'],
+			paint: {
+				'line-color': '#7a6548',
+				'line-opacity': 0.75,
+				'line-width': 1.2,
+			},
+		});
+
+		ensureLayer({
+			id: 'palace-fill',
+			type: 'fill',
+			source: 'beijing-areas',
+			filter: ['==', ['get', 'name'], '皇宫'],
+			paint: {
+				'fill-color': '#c9a227',
+				'fill-opacity': 0.45,
+			},
+		});
+
+		ensureLayer({
+			id: 'palace-outline',
+			type: 'line',
+			source: 'beijing-areas',
+			filter: ['==', ['get', 'name'], '皇宫'],
+			paint: {
+				'line-color': '#8a6b1a',
+				'line-opacity': 0.85,
+				'line-width': 1.4,
 			},
 		});
 
@@ -1528,7 +2209,7 @@ function addLocationLabelLayers() {
 			id: 'locations-key-island-labels',
 			type: 'symbol',
 			source: 'schools',
-			filter: ['in', ['get', 'name'], ['literal', ['神龙岛', '通吃岛']]],
+			filter: ['in', ['get', 'name'], ['literal', ISLAND_LOCATION_NAMES]],
 			layout: {
 				'text-field': ['get', 'name'],
 				'text-size': 14,
@@ -1547,7 +2228,7 @@ function hideDefaultIslandLabels() {
 	if (!map.getLayer('locations-key')) return;
 	map.setPaintProperty('locations-key', 'text-opacity', [
 		'case',
-		['in', ['get', 'name'], ['literal', ['神龙岛', '通吃岛']]],
+		['in', ['get', 'name'], ['literal', ISLAND_LOCATION_NAMES]],
 		0,
 		1,
 	]);
@@ -1599,6 +2280,7 @@ var EVENT_PROPERTY_ORDER = [
 	'title',
 	'notes',
 	'dress code',
+	'dress code - end',
 	'segID',
 	'segIndex',
 	'pointID',
@@ -1625,6 +2307,7 @@ var PROPERTY_LABELS = {
 	title: '头衔',
 	notes: '地点备注',
 	'dress code': 'dress code',
+	'dress code - end': 'dress code - end',
 	segID: 'segID',
 	segIndex: 'segIndex',
 	pointID: 'pointID',
@@ -2019,8 +2702,9 @@ function applyTableEdits() {
 	events = collectEventsGeojsonFromTable();
 	locations = collectLocationsGeojsonFromTable();
 	normalizeLocationProperties();
+	normalizeEventsData();
 	syncEventsWithLocations();
-	buildChapterRoutes();
+	buildEventRoutes();
 
 	sortedPanelEvents = events.features.slice().sort(function(a, b) {
 		return eventSortKey(a) - eventSortKey(b);
@@ -2149,11 +2833,22 @@ Promise.all([
 		if (!response.ok) throw new Error('Failed to load world_1650.geojson');
 		return response.json();
 	}),
+	fetch('./beijing-areas.geojson').then(function(response) {
+		if (!response.ok) throw new Error('Failed to load beijing-areas.geojson');
+		return response.json();
+	}),
+	fetch('./references/historical-events.tsv').then(function(response) {
+		if (!response.ok) throw new Error('Failed to load historical-events.tsv');
+		return response.text();
+	}),
 ]).then(function(results) {
 	events = results[0];
 	locations = results[1];
 	worldBackground = results[2];
+	beijingAreas = results[3];
+	historicalEvents = parseHistoricalEventsTsv(results[4]);
 	normalizeLocationProperties();
+	normalizeEventsData();
 	syncEventsWithLocations();
 	initMap();
 }).catch(function(error) {
