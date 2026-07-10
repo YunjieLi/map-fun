@@ -6,6 +6,7 @@ const maps = [
   { href: '/spanish-california', label: 'Spanish Missions', sub: 'California mission chain on Mapbox Outdoors' },
   { href: '/deck-tests', label: '黄金大劫案', sub: 'Deck.gl arc map' },
   { href: '/liancheng', label: '连城诀', sub: 'Deck.gl arc map' },
+  { href: '/deer-cauldron', label: '鹿鼎记', sub: '在地图上重读《鹿鼎记》' },
 ]
 
 export default function Home() {

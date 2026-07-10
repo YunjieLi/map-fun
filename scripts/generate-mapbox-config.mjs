@@ -29,6 +29,7 @@ const targets = [
   'src/swordsmen/mapbox-config.js',
   'src/swordsmen/archive/mapbox-config.js',
   'src/spanish-missions/mapbox-config.js',
+  'src/deer-cauldron/mapbox-config.js',
 ]
 
 const content = [

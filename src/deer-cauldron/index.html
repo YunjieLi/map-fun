@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+    <meta charset="utf-8" />
+    <title>鹿鼎记地图</title>
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.js"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
+    <style>
+        :root {
+            --accent: #b45309;
+            --accent-soft: #f59e0b;
+            --panel-bg: #fffaf3;
+            --text: #3f2f1f;
+            --muted: #7a6a58;
+            --border: #eadfce;
+            --active-bg: #fff1d6;
+            --surface: oklch(0.99 0.01 85 / 94%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+            color: var(--text);
+        }
+
+        #layout {
+            position: absolute;
+            inset: 0;
+        }
+
+        #map-wrap {
+            position: absolute;
+            inset: 0;
+        }
+
+        #map {
+            position: absolute;
+            inset: 0;
+        }
+
+        .wei-marker-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .wei-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform-origin: bottom center;
+            will-change: transform;
+            display: none;
+            pointer-events: none;
+        }
+
+        .wei-marker__img {
+            display: block;
+            height: 5.5rem;
+            width: auto;
+            object-fit: contain;
+            object-position: center bottom;
+            filter: drop-shadow(0 2px 4px rgb(0 0 0 / 18%));
+        }
+
+        #map-ui {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            gap: 0.75rem;
+            padding: 0 0.75rem 0.75rem;
+            pointer-events: none;
+        }
+
+        #map-ui > * {
+            pointer-events: auto;
+        }
+
+        #timeline {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+        }
+
+        .timeline-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 0.25rem;
+            background: #fff;
+            color: var(--muted);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .icon {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        .timeline-btn:hover:not(:disabled) {
+            background: #fff6e8;
+            border-color: #d6c4ad;
+            color: var(--text);
+        }
+
+        .timeline-btn:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        #timeline__label {
+            flex-shrink: 0;
+            min-width: 3.5rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            line-height: 1.375rem;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        #timeline__track {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        #timeline__slider-wrap {
+            position: relative;
+            width: 100%;
+            height: 3.25rem;
+            display: flex;
+            align-items: center;
+            overflow: visible;
+            --timeline-thumb-size: 1.125rem;
+            --timeline-track-height: 0.25rem;
+        }
+
+        #timeline__track-line {
+            position: absolute;
+            left: calc(var(--timeline-thumb-size) / 2);
+            right: calc(var(--timeline-thumb-size) / 2);
+            top: 50%;
+            height: var(--timeline-track-height);
+            transform: translateY(-50%);
+            border-radius: 9999px;
+            background: #e8d8c4;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #timeline__progress {
+            position: absolute;
+            left: calc(var(--timeline-thumb-size) / 2);
+            right: calc(var(--timeline-thumb-size) / 2);
+            top: 50%;
+            height: var(--timeline-track-height);
+            transform: translateY(-50%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #timeline__progress-fill {
+            display: block;
+            height: 100%;
+            width: var(--timeline-progress, 0%);
+            border-radius: 9999px;
+            background: var(--accent);
+        }
+
+        #timeline__ticks,
+        #timeline__events {
+            position: absolute;
+            left: calc(var(--timeline-thumb-size) / 2);
+            right: calc(var(--timeline-thumb-size) / 2);
+            top: 50%;
+            height: 0;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        #timeline__ticks {
+            z-index: 0;
+        }
+
+        .timeline-tick {
+            position: absolute;
+            top: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .timeline-tick__mark {
+            display: block;
+            width: 2px;
+            height: 0.625rem;
+            margin: 0 auto;
+            border-radius: 9999px;
+            background: #d6c4ad;
+        }
+
+        .timeline-tick.is-past .timeline-tick__mark {
+            background: var(--accent-soft);
+        }
+
+        .timeline-event {
+            position: absolute;
+            top: 0;
+            transform: translate(-50%, -50%);
+            padding: 0;
+            border: 0;
+            background: none;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .timeline-event::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 2.75rem;
+            height: 2.75rem;
+            transform: translate(-50%, -62%);
+            border-radius: 0.375rem;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: background-color 120ms ease;
+        }
+
+        .timeline-event:hover::before,
+        .timeline-event:focus-visible::before {
+            background: rgb(180 83 9 / 12%);
+        }
+
+        .timeline-event__mark {
+            display: block;
+            position: relative;
+            z-index: 1;
+            width: 3px;
+            height: 1.5rem;
+            margin: 0 auto;
+            border-radius: 9999px;
+            background: #d6c4ad;
+            pointer-events: none;
+            transition: width 120ms ease, height 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+        }
+
+        .timeline-event.is-current .timeline-event__mark {
+            background: var(--accent);
+        }
+
+        .timeline-event:hover .timeline-event__mark,
+        .timeline-event:focus-visible .timeline-event__mark,
+        .timeline-event.is-tooltip-visible .timeline-event__mark {
+            width: 4px;
+            height: 1.875rem;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px rgb(180 83 9 / 18%);
+        }
+
+        .timeline-event__tooltip {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 0.5rem);
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: 18rem;
+            max-height: 16rem;
+            overflow-y: auto;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background: #fff;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.4;
+            text-align: left;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 120ms ease, visibility 120ms ease;
+            z-index: 3;
+        }
+
+        .timeline-event:hover .timeline-event__tooltip,
+        .timeline-event:focus-visible .timeline-event__tooltip,
+        .timeline-event.is-tooltip-visible .timeline-event__tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .timeline-event__year {
+            display: block;
+            margin-bottom: 0.375rem;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .timeline-chapter-event + .timeline-chapter-event {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #f0e4d4;
+        }
+
+        .timeline-event__name {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.125rem;
+        }
+
+        .timeline-event__desc {
+            display: block;
+            color: var(--muted);
+        }
+
+        #timeline__range {
+            position: relative;
+            z-index: 3;
+            width: calc(100% - var(--timeline-thumb-size));
+            height: 100%;
+            margin: 0 calc(var(--timeline-thumb-size) / 2);
+            cursor: grab;
+            touch-action: none;
+            background: transparent;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        #timeline__range:active {
+            cursor: grabbing;
+        }
+
+        #timeline__range::-webkit-slider-runnable-track {
+            height: var(--timeline-track-height);
+            border-radius: 9999px;
+            background: transparent;
+        }
+
+        #timeline__range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: var(--timeline-thumb-size);
+            height: var(--timeline-thumb-size);
+            margin-top: calc((var(--timeline-track-height) - var(--timeline-thumb-size)) / 2);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 1px rgb(180 83 9 / 20%);
+            cursor: grab;
+        }
+
+        #timeline__range:active::-webkit-slider-thumb {
+            cursor: grabbing;
+            transform: scale(1.12);
+        }
+
+        #timeline__range::-moz-range-track {
+            height: var(--timeline-track-height);
+            border-radius: 9999px;
+            background: transparent;
+        }
+
+        #timeline__range::-moz-range-thumb {
+            width: var(--timeline-thumb-size);
+            height: var(--timeline-thumb-size);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 1px rgb(180 83 9 / 20%);
+            cursor: grab;
+        }
+
+        #timeline__range:active::-moz-range-thumb {
+            cursor: grabbing;
+            transform: scale(1.12);
+        }
+
+        .mapboxgl-popup.event-tooltip .mapboxgl-popup-content {
+            padding: 0.625rem 0.75rem;
+            font-size: 13px;
+            line-height: 1.4;
+            max-width: 260px;
+        }
+
+        .event-tooltip__title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .event-tooltip__meta {
+            margin-top: 0.375rem;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .data-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            background: var(--panel-bg);
+            color: var(--text);
+        }
+
+        .data-modal.is-open {
+            display: flex;
+        }
+
+        .data-modal__header {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-modal__title {
+            margin: 0;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .data-modal__hint {
+            margin: 0.25rem 0 0;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .data-modal__close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 0.25rem;
+            background: #fff;
+            color: var(--muted);
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .data-modal__close:hover {
+            background: #fff6e8;
+            color: var(--text);
+        }
+
+        .data-modal__tabs {
+            flex-shrink: 0;
+            display: flex;
+            gap: 0.375rem;
+            padding: 0.625rem 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-modal__tab {
+            padding: 0.4375rem 0.75rem;
+            border: 1px solid transparent;
+            border-bottom: none;
+            border-radius: 0.25rem 0.25rem 0 0;
+            background: transparent;
+            font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .data-modal__tab:hover {
+            color: var(--text);
+            background: #fff6e8;
+        }
+
+        .data-modal__tab.is-active {
+            color: var(--accent);
+            background: #fff;
+            border-color: var(--border);
+            margin-bottom: -1px;
+        }
+
+        .data-modal__panel {
+            display: none;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .data-modal__panel.is-active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .data-modal__panel-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+        }
+
+        .data-modal__footer {
+            flex-shrink: 0;
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .data-modal__export-btn {
+            padding: 0.4375rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.25rem;
+            background: #fff;
+            font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .data-modal__export-btn:hover {
+            background: #fff6e8;
+            border-color: #d6c4ad;
+            color: var(--text);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.625rem 0.75rem;
+            border-bottom: 1px solid #f0e4d4;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .data-table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            font-weight: 600;
+            color: var(--muted);
+            background: #f6ebda;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .data-table tbody tr:hover {
+            background: #fff6e8;
+        }
+
+        .data-table__cell--editable:focus {
+            outline: none;
+            background: #fff1d6;
+            box-shadow: inset 0 0 0 1px var(--accent-soft);
+        }
+
+        .data-table__cell--readonly {
+            color: var(--muted);
+            background: #faf6ef;
+        }
+
+        .data-table td.data-table__coordinates,
+        .data-table td.data-table__id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            #timeline__label {
+                min-width: 2.75rem;
+                font-size: 0.8125rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="layout">
+        <div id="map-wrap">
+            <div id="map"></div>
+            <div id="map-ui">
+                <div id="timeline">
+                    <button type="button" id="timeline__prev" class="timeline-btn" aria-label="上一回"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                    <button type="button" id="timeline__play" class="timeline-btn" aria-label="播放"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a1 1 0 0 1 1.528-.852l12 7a1 1 0 0 1 0 1.704l-12 7A1 1 0 0 1 5 19z"></path></svg></button>
+                    <span id="timeline__label">第1回</span>
+                    <div id="timeline__track">
+                        <div id="timeline__slider-wrap">
+                            <div id="timeline__track-line" aria-hidden="true"></div>
+                            <div id="timeline__progress" aria-hidden="true"><span id="timeline__progress-fill"></span></div>
+                            <div id="timeline__ticks"></div>
+                            <div id="timeline__events"></div>
+                            <input id="timeline__range" type="range" min="0" max="0" step="1" value="0" />
+                        </div>
+                    </div>
+                    <button type="button" id="timeline__next" class="timeline-btn" aria-label="下一回"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="data-modal" class="data-modal" aria-hidden="true">
+        <header class="data-modal__header">
+            <div>
+                <h2 class="data-modal__title">地图数据</h2>
+                <p class="data-modal__hint">按 X 或 Esc 关闭并应用修改到地图</p>
+            </div>
+            <button type="button" id="data-modal__close" class="data-modal__close" aria-label="关闭">&times;</button>
+        </header>
+        <div class="data-modal__tabs" role="tablist">
+            <button type="button" id="data-modal__tab-events" class="data-modal__tab is-active" role="tab" aria-selected="true" aria-controls="data-modal__panel-events">events</button>
+            <button type="button" id="data-modal__tab-locations" class="data-modal__tab" role="tab" aria-selected="false" aria-controls="data-modal__panel-locations">locations</button>
+        </div>
+        <div id="data-modal__panel-events" class="data-modal__panel is-active" role="tabpanel">
+            <div class="data-modal__panel-scroll">
+                <table id="events-table" class="data-table">
+                    <thead>
+                        <tr id="events-table__head"></tr>
+                    </thead>
+                    <tbody id="events-table__body"></tbody>
+                </table>
+            </div>
+            <div class="data-modal__footer">
+                <button type="button" id="events-export-btn" class="data-modal__export-btn">复制 events.geojson</button>
+            </div>
+        </div>
+        <div id="data-modal__panel-locations" class="data-modal__panel" role="tabpanel" hidden>
+            <div class="data-modal__panel-scroll">
+                <table id="locations-table" class="data-table">
+                    <thead>
+                        <tr id="locations-table__head"></tr>
+                    </thead>
+                    <tbody id="locations-table__body"></tbody>
+                </table>
+            </div>
+            <div class="data-modal__footer">
+                <button type="button" id="locations-export-btn" class="data-modal__export-btn">复制 locations.geojson</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./mapbox-config.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>

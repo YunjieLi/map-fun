@@ -1,0 +1,1391 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.4315751,
+          30.5291736
+        ]
+      },
+      "properties": {
+        "name": "崇德",
+        "event": "黄宗羲、顾炎武、吕留良因《明史》文字狱引出逐鹿问鼎的讨论。又去了杭州、嘉兴",
+        "chapter": "1",
+        "segID": "seg0",
+        "segIndex": 0,
+        "title": "",
+        "notes": "江南近海滨的一条大道上；浙江；杭州府崇德县",
+        "pointID": 0,
+        "dress code": ""
+      },
+      "id": "f54200c8d7f93bc757fce2bded11cec4"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.7510971,
+          30.7474425
+        ]
+      },
+      "properties": {
+        "name": "嘉兴",
+        "event": "黄宗羲、顾炎武、吕留良遇险，被陈近南所救",
+        "chapter": "1",
+        "segID": "seg1",
+        "segIndex": 1,
+        "title": "",
+        "notes": "",
+        "pointID": 1,
+        "dress code": ""
+      },
+      "id": "81634db09984c3a40bebdc2bc43d4b17"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.4077658,
+          32.3968554
+        ]
+      },
+      "properties": {
+        "name": "扬州",
+        "event": "茅十八遇到韦小宝，将他带去北京",
+        "chapter": "2",
+        "segID": "seg2",
+        "segIndex": 2,
+        "title": "韦小宝",
+        "notes": "",
+        "pointID": 2,
+        "dress code": "小屁孩"
+      },
+      "id": "e032dda0cce90fbd4363b883e95749eb"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝误打误撞进了皇宫，结识小皇帝康熙。",
+        "chapter": "3",
+        "segID": "seg3",
+        "segIndex": 3,
+        "title": "小桂子",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "小太监"
+      },
+      "id": "e20cc6b0cdf4474b04553c3841d6a989"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝擒鳌拜有功",
+        "chapter": "5",
+        "segID": "seg4",
+        "segIndex": 4,
+        "title": "六品首领太监",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "大太监"
+      },
+      "id": "f0759d2d85b329f21d1bf73f776c4c6f"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "海大富被皇后所杀，韦小宝升任尚膳监副总管",
+        "chapter": "6",
+        "segID": "seg5",
+        "segIndex": 5,
+        "title": "尚膳监副总管太监",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "大太监"
+      },
+      "id": "2286285489d9ed087363b915d16cfa8e"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3700922,
+          39.9191843
+        ]
+      },
+      "properties": {
+        "name": "康亲王府",
+        "event": "韦小宝在康亲王府杀了 被天地会人带走",
+        "chapter": "7",
+        "segID": "seg6",
+        "segIndex": 6,
+        "title": "",
+        "notes": "",
+        "pointID": 4,
+        "dress code": "亲贵"
+      },
+      "id": "6019519a7c7a65c6c50af5ce55d36c28"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3919347,
+          39.8899984
+        ]
+      },
+      "properties": {
+        "name": "北京城",
+        "event": "韦小宝成为陈近南的弟子、天地会青木堂香主",
+        "chapter": "8",
+        "segID": "seg7",
+        "segIndex": 7,
+        "title": "尚膳监副总管太监；天地会青木堂香主，陈近南弟子",
+        "notes": "银杏胡同。那前五房中，长房莲花堂该管福建，二房洪顺堂该管广东，三房家后堂该管广西，四房参太堂该管湖南、湖北，五房宏化堂该管浙江。后五房中，长房青木堂该管江苏，二房赤火堂该管贵州，三房西金堂该管四川，四房玄水堂该管云南，五房黄土堂该管中州河南。",
+        "pointID": 5,
+        "dress code": "江湖"
+      },
+      "id": "3ce1d8598865837a5a6c561020d09278"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝平安回宫",
+        "chapter": "8",
+        "segID": "seg8",
+        "segIndex": 8,
+        "title": "",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "大太监"
+      },
+      "id": "dcdaf84e42cfb7fc9d1ffc8ca6ea781c"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3919347,
+          39.8899984
+        ]
+      },
+      "properties": {
+        "name": "北京城",
+        "event": "随天地会拜访沐王府人士",
+        "chapter": "9",
+        "segID": "seg9",
+        "segIndex": 9,
+        "title": "",
+        "notes": "杨柳胡同，后来在南豆芽胡同",
+        "pointID": 5,
+        "dress code": "江湖"
+      },
+      "id": "085781271c6a96a58b50492b7448d55d"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "天地会借花雕茯苓猪将小郡主沐剑屏送入宫",
+        "chapter": "9",
+        "segID": "seg10",
+        "segIndex": 10,
+        "title": "",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "大太监"
+      },
+      "id": "d700cb255b17884d3138f4fddcb3dca2"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3700922,
+          39.9191843
+        ]
+      },
+      "properties": {
+        "name": "康亲王府",
+        "event": "意外获得一部《四十二章经》",
+        "chapter": "10",
+        "segID": "seg11",
+        "segIndex": 11,
+        "title": "",
+        "notes": "",
+        "pointID": 4,
+        "dress code": "亲贵"
+      },
+      "id": "7166547bd9376a1823e48d4f5bdca5d9"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝救出了沐王府人士，还偶然撞破太后机密，偷走三部《四十二章经》，发现顺治出家的秘密。随后被皇帝派去五台山",
+        "chapter": "11",
+        "segID": "seg12",
+        "segIndex": 12,
+        "title": "御前侍卫副总管，穿黄马褂；天地会青木堂香主，陈近南弟子",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "大太监"
+      },
+      "id": "0fba3ac9cadbb1e576227d68e95a362a"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.2960281,
+          39.8133778
+        ]
+      },
+      "properties": {
+        "name": "小镇",
+        "event": "韦小宝逃跑不成，被陶宫娥所救，得知了满清龙脉的秘密",
+        "chapter": "15",
+        "segID": "seg13",
+        "segIndex": 13,
+        "title": "",
+        "notes": "北京西南廿余里一处小镇",
+        "pointID": 6,
+        "dress code": "江湖"
+      },
+      "id": "67fa302b835dba83125655987cd54a24"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.9456128,
+          39.6797024
+        ]
+      },
+      "properties": {
+        "name": "庄家大屋",
+        "event": "天地会、沐王府众人避雨，又遇神龙教众。韦小宝蒙庄氏遗孀赠双儿为婢女",
+        "chapter": "16",
+        "segID": "seg14",
+        "segIndex": 14,
+        "title": "",
+        "notes": "在深山之中，从不跟外面人来往",
+        "pointID": 7,
+        "dress code": "江湖"
+      },
+      "id": "a99be8ced935da5faeb60e64d6913636"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.491112,
+          38.9619905
+        ]
+      },
+      "properties": {
+        "name": "五台山",
+        "event": "在清凉寺韦小宝终于见到顺治，顺治把《四十二章经》交给韦小宝带给康熙",
+        "chapter": "17",
+        "segID": "seg15",
+        "segIndex": 15,
+        "title": "",
+        "notes": "清凉寺在清凉山之巅。一入五台山，行不数里便是一座寺庙，过涌泉寺后，经台麓寺、石佛庙、普济寺、古佛寺、金刚库、白云寺、金灯寺而至灵境寺。当晚在灵境寺借宿一宵，次晨折回向北，到金阁寺后向西数里，便是清凉寺了。",
+        "pointID": 8,
+        "dress code": "亲贵"
+      },
+      "id": "535789d2a44f7d66766ef92528b30233"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3919347,
+          39.8899984
+        ]
+      },
+      "properties": {
+        "name": "北京城",
+        "event": "韦小宝遇见方怡",
+        "chapter": "19",
+        "segID": "seg16",
+        "segIndex": 16,
+        "title": "",
+        "notes": "如归客栈",
+        "pointID": 5,
+        "dress code": "江湖"
+      },
+      "id": "9421e70319eb262fc78d9dcb35d26ff5"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.6532201,
+          39.5554238
+        ]
+      },
+      "properties": {
+        "name": "神龙岛",
+        "event": "韦小宝跟着方怡来到了神龙岛。韦小宝舌灿莲花，当上白龙使",
+        "chapter": "19",
+        "segID": "seg17",
+        "segIndex": 17,
+        "title": "御前侍卫副总管，穿黄马褂；天地会青木堂香主，陈近南弟子；神龙教白龙使",
+        "notes": "海船从秦皇岛登录，回北京",
+        "pointID": 9,
+        "dress code": "江湖"
+      },
+      "id": "fc9407ae08ad6f061947533e69ffbfe4"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝向康熙回报与顺治见面经过，被派往五台山出家。见到建宁公主。",
+        "chapter": "21",
+        "segID": "seg18",
+        "segIndex": 18,
+        "title": "骁骑营正黄旗副都统；天地会青木堂香主，陈近南弟子；神龙教白龙使",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "朝服"
+      },
+      "id": "a05466ef80c17a35f40d16713561cc75"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9352133,
+          34.5084042
+        ]
+      },
+      "properties": {
+        "name": "少林寺",
+        "event": "韦小宝剃度出家。遇到阿珂。半年后，奉旨前往五台山清凉寺。",
+        "chapter": "22",
+        "segID": "seg19",
+        "segIndex": 19,
+        "title": "骁骑营正黄旗副都统；天地会青木堂香主，陈近南弟子；神龙教白龙使；少林弟子晦明",
+        "notes": "",
+        "pointID": 10,
+        "dress code": "和尚"
+      },
+      "id": "d9f775bcdff474901e441c0c0dc3a545"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.491112,
+          38.9619905
+        ]
+      },
+      "properties": {
+        "name": "五台山",
+        "event": "韦小宝成为清凉寺住持，带领寺僧突破喇嘛围攻。康熙遇刺，韦小宝挺身相救，被九难捉走。",
+        "chapter": "23",
+        "segID": "seg20",
+        "segIndex": 20,
+        "title": "骁骑营正黄旗副都统、兼御前侍卫副总管；天地会青木堂香主，陈近南弟子；神龙教白龙使；少林弟子晦明，清凉寺住持",
+        "notes": "中间去金阁寺暂避，康熙见到了顺治",
+        "pointID": 8,
+        "dress code": "和尚"
+      },
+      "id": "560e4f648994d1488f4cab7597c4e9cf"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "九难在皇宫与陶宫娥相见。九难得知毛东珠假太后真相，取走《四十二章经》",
+        "chapter": "24",
+        "segID": "seg21",
+        "segIndex": 21,
+        "title": "骁骑营正黄旗副都统、兼御前侍卫副总管；天地会青木堂香主，陈近南弟子；神龙教白龙使",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "江湖"
+      },
+      "id": "962b3e389fe9573a4a295d64caaca93a"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.2322,
+          40.2912
+        ]
+      },
+      "properties": {
+        "name": "崇祯思陵",
+        "event": "九难祭拜崇祯陵墓，韦小宝与阿珂重逢",
+        "chapter": "24",
+        "segID": "seg22",
+        "segIndex": 22,
+        "title": "",
+        "notes": "",
+        "pointID": 11,
+        "dress code": "江湖"
+      },
+      "id": "9fee19d9baa36a66af2be645e0bd2736"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.872441,
+          38.3089457
+        ]
+      },
+      "properties": {
+        "name": "沧州",
+        "event": "九难带韦小宝、阿珂出行，被红衣喇嘛围攻。韦小宝用计击退桑杰喇嘛。",
+        "chapter": "25",
+        "segID": "seg23",
+        "segIndex": 23,
+        "title": "",
+        "notes": "击退桑杰其实在饭店十里外的韦尔庄",
+        "pointID": 12,
+        "dress code": "江湖"
+      },
+      "id": "9cdbb5cf0ea737e861b97acb04c9049b"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.0901457,
+          38.4425293
+        ]
+      },
+      "properties": {
+        "name": "河间",
+        "event": "九难收韦小宝为徒，在河间府围观杀龟大会。韦小宝借天地会、御前侍卫、沐王府戏耍郑克塽",
+        "chapter": "27",
+        "segID": "seg24",
+        "segIndex": 24,
+        "title": "骁骑营正黄旗副都统、兼御前侍卫副总管；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子",
+        "notes": "河间到献县之间",
+        "pointID": 13,
+        "dress code": "江湖"
+      },
+      "id": "11438a422b2a38dbf6bc21584763f95f"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝带康熙去抓假太后，假太后逃跑。韦小宝趁乱获得一部《四十二章经》。康熙钦点韦小宝护送建宁公主去云南成亲",
+        "chapter": "28",
+        "segID": "seg25",
+        "segIndex": 25,
+        "title": "一等子爵，吴应熊赐婚大臣；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "朝服"
+      },
+      "id": "d9d2ba2bdfca8ac2df48b7042ddb365b"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3912318,
+          39.9358889
+        ]
+      },
+      "properties": {
+        "name": "韦爵爷府",
+        "event": "康亲王为韦小宝相置办子爵府",
+        "chapter": "29",
+        "segID": "seg26",
+        "segIndex": 26,
+        "title": "",
+        "notes": "铜帽儿胡同",
+        "pointID": 14,
+        "dress code": "亲贵"
+      },
+      "id": "7157e1d53c2f8e4ba7a3367482c4ec1f"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.6536663,
+          34.7475076
+        ]
+      },
+      "properties": {
+        "name": "郑州",
+        "event": "韦小宝和建宁公主风光旖旎",
+        "chapter": "29",
+        "segID": "seg27",
+        "segIndex": 27,
+        "title": "",
+        "notes": "吴三桂使节在罗甸迎接",
+        "pointID": 15,
+        "dress code": "朝服"
+      },
+      "id": "9431e378429b2ee06fadface22c32bb6"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.720287,
+          25.0186616
+        ]
+      },
+      "properties": {
+        "name": "昆明",
+        "event": "韦小宝见到吴三桂，调包获得最后一本《四十二章经》。韦小宝见到陈圆圆、李自成，知道阿珂身世",
+        "chapter": "30",
+        "segID": "seg28",
+        "segIndex": 28,
+        "title": "",
+        "notes": "",
+        "pointID": 16,
+        "dress code": "朝服"
+      },
+      "id": "d61ed7e53c2b7f28cd74fc0d9b5379e1"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.986131,
+          25.719931
+        ]
+      },
+      "properties": {
+        "name": "曲靖",
+        "event": "韦小宝改道东南，避开吴三桂伏击",
+        "chapter": "33",
+        "segID": "seg29",
+        "segIndex": 29,
+        "title": "",
+        "notes": "",
+        "pointID": 17,
+        "dress code": "江湖"
+      },
+      "id": "1201bbbd0078b0165748ac4861a1afb8"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3833252,
+          24.3105845
+        ]
+      },
+      "properties": {
+        "name": "柳州",
+        "event": "韦小宝见到吴六奇、陈近南和一干江湖人士，与双儿重逢。",
+        "chapter": "33",
+        "segID": "seg30",
+        "segIndex": 30,
+        "title": "",
+        "notes": "经过潞城从吴三桂势力范围脱身",
+        "pointID": 18,
+        "dress code": "江湖"
+      },
+      "id": "9941733f6e29372c321c1fc83df7bfdd"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝向康熙复命，受命去剿灭神龙教。",
+        "chapter": "34",
+        "segID": "seg31",
+        "segIndex": 31,
+        "title": "一等子爵，巴图鲁；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "朝服"
+      },
+      "id": "22697367d37213d062078ad48105133c"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3912318,
+          39.9358889
+        ]
+      },
+      "properties": {
+        "name": "韦爵爷府",
+        "event": "双儿拼出了《四十二章经》的龙脉地图",
+        "chapter": "34",
+        "segID": "seg32",
+        "segIndex": 32,
+        "title": "",
+        "notes": "原来那八个四色小圈，是在黑龙江之北，正当阿穆尔河和黑龙江合流之处，在呼玛尔窝集山正北，阿穆尔山西北。八个小圈之间写着两个黄色满洲字，译成汉字，乃是“鹿鼎山”三字。",
+        "pointID": 14,
+        "dress code": "亲贵"
+      },
+      "id": "2320df4aa3d61b2e15dc91e5c3296812"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.6936678,
+          39.5210819
+        ]
+      },
+      "properties": {
+        "name": "通吃岛",
+        "event": "韦小宝坐镇通吃岛，准备向神龙岛进攻",
+        "chapter": "34",
+        "segID": "seg33",
+        "segIndex": 33,
+        "title": "",
+        "notes": "从天津出海。离神龙岛不远处，左舷前方的一座无名小岛",
+        "pointID": 19,
+        "dress code": "朝服"
+      },
+      "id": "b53d8ea45dff686a96ae46aa3c0b9784"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.8633645,
+          43.3266836
+        ]
+      },
+      "properties": {
+        "name": "北部海中",
+        "event": "韦小宝被洪教主所擒，船一路向北，被双儿所救脱身上岸",
+        "chapter": "35",
+        "segID": "seg34",
+        "segIndex": 34,
+        "title": "",
+        "notes": "很冷，有很多浮冰。登陆后是无边无际的平原",
+        "pointID": 20,
+        "dress code": "江湖"
+      },
+      "id": "b6c8f69a87a7017c2f91d57083a21f3e"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.013384,
+          44.635006
+        ]
+      },
+      "properties": {
+        "name": "牡丹江",
+        "event": "韦小宝和双儿一路骑鹿到达牡丹江。",
+        "chapter": "35",
+        "segID": "seg35",
+        "segIndex": 35,
+        "title": "",
+        "notes": "",
+        "pointID": 21,
+        "dress code": "荒岛"
+      },
+      "id": "6b5892ca3bc279f3b3147c51fdcf8033"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.08445,
+          53.380463
+        ]
+      },
+      "properties": {
+        "name": "鹿鼎山",
+        "event": "在鹿鼎山的俄国人雅克萨城寨中见到苏菲亚公主",
+        "chapter": "36",
+        "segID": "seg36",
+        "segIndex": 36,
+        "title": "",
+        "notes": "呼玛尔窝集山，黑龙江和阿穆尔江两江江汇处",
+        "pointID": 22,
+        "dress code": "江湖"
+      },
+      "id": "12fc7895dc6c1ff608b93d19f3052ac3"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6063916,
+          55.625578
+        ]
+      },
+      "properties": {
+        "name": "莫斯科",
+        "event": "遇到火枪手作乱，韦小宝帮助苏菲亚公主平叛成为摄政王",
+        "chapter": "36",
+        "segID": "seg37",
+        "segIndex": 37,
+        "title": "一等子爵，巴图鲁；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子；沙俄管理东方鞑靼地方的伯爵",
+        "notes": "1682 年",
+        "pointID": 23,
+        "dress code": "罗刹"
+      },
+      "id": "a8bc1fb73eecb18ac5f5e8d65ab6f22a"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝携罗刹使臣见康熙。康熙下旨撤藩，派韦小宝去扬州建忠烈祠",
+        "chapter": "37",
+        "segID": "seg38",
+        "segIndex": 38,
+        "title": "一等忠勇伯，巴图鲁；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子；沙俄管理东方鞑靼地方的伯爵",
+        "notes": "1673年",
+        "pointID": 3,
+        "dress code": "朝服"
+      },
+      "id": "ce3516a77551650de6864009f7852b46"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6926134,
+          39.5302055
+        ]
+      },
+      "properties": {
+        "name": "北京郊区",
+        "event": "韦小宝机缘巧合拦住了偷逃出京的吴应熊",
+        "chapter": "38",
+        "segID": "seg39",
+        "segIndex": 39,
+        "title": "",
+        "notes": "北京去天津塘沽的路上",
+        "pointID": 24,
+        "dress code": "亲贵"
+      },
+      "id": "bbe70a6182468337ad63df529a41e649"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.3211581,
+          35.2204861
+        ]
+      },
+      "properties": {
+        "name": "王屋山",
+        "event": "韦小宝奉旨围剿王屋山，暗中招揽入天地会",
+        "chapter": "38",
+        "segID": "seg40",
+        "segIndex": 40,
+        "title": "",
+        "notes": "",
+        "pointID": 25,
+        "dress code": "朝服"
+      },
+      "id": "e6c66dd25873635eb4c869ae3ea6dccd"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.4077658,
+          32.3968554
+        ]
+      },
+      "properties": {
+        "name": "扬州",
+        "event": "韦小宝在扬州一通操作，几番遇险又逃脱。",
+        "chapter": "39",
+        "segID": "seg41",
+        "segIndex": 41,
+        "title": "",
+        "notes": "",
+        "pointID": 2,
+        "dress code": "亲贵"
+      },
+      "id": "44ba69cb67e0ad53b8ebe4ff5f5c5ab6"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.9456128,
+          39.6797024
+        ]
+      },
+      "properties": {
+        "name": "庄家大屋",
+        "event": "庄家亲眷得以报吴之荣之仇；遇见归辛树夫妇同回北京",
+        "chapter": "41",
+        "segID": "seg42",
+        "segIndex": 42,
+        "title": "",
+        "notes": "来到香河，离京已近，折向西南来到庄家大屋",
+        "pointID": 7,
+        "dress code": "江湖"
+      },
+      "id": "ab47747ab9b3860b2f3d12e28b5a2b65"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3912318,
+          39.9358889
+        ]
+      },
+      "properties": {
+        "name": "韦爵爷府",
+        "event": "韦小宝借机逃进宫向康熙提醒刺客",
+        "chapter": "42",
+        "segID": "seg43",
+        "segIndex": 43,
+        "title": "",
+        "notes": "",
+        "pointID": 14,
+        "dress code": "江湖"
+      },
+      "id": "8ddf36669dd646d81ed770a015155c2f"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "康熙得知了韦小宝天地会香主身份，逼他剿灭天地会。",
+        "chapter": "43",
+        "segID": "seg44",
+        "segIndex": 44,
+        "title": "",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "朝服"
+      },
+      "id": "54ae0c22635c9e8808607254b16807ec"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3912318,
+          39.9358889
+        ]
+      },
+      "properties": {
+        "name": "韦爵爷府",
+        "event": "韦小宝带众人逃跑。伯爵府被炮轰",
+        "chapter": "43",
+        "segID": "seg45",
+        "segIndex": 45,
+        "title": "",
+        "notes": "",
+        "pointID": 14,
+        "dress code": "江湖"
+      },
+      "id": "a2a363e795be60cd611cd950f31f9ffa"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6926134,
+          39.5302055
+        ]
+      },
+      "properties": {
+        "name": "北京郊区",
+        "event": "韦小宝众人被洪教主所擒，带去神龙岛",
+        "chapter": "44",
+        "segID": "seg46",
+        "segIndex": 46,
+        "title": "",
+        "notes": "",
+        "pointID": 24,
+        "dress code": "江湖"
+      },
+      "id": "4f091cd64a7d20c442cac7cf7fa2edfd"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.6532201,
+          39.5554238
+        ]
+      },
+      "properties": {
+        "name": "神龙岛",
+        "event": "韦小宝反杀洪教主。",
+        "chapter": "44",
+        "segID": "seg47",
+        "segIndex": 47,
+        "title": "",
+        "notes": "",
+        "pointID": 9,
+        "dress code": "江湖"
+      },
+      "id": "d21264ecb4861d5658f81cfaec4e8fd9"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.6936678,
+          39.5210819
+        ]
+      },
+      "properties": {
+        "name": "通吃岛",
+        "event": "陈近南被郑克塽所杀。双儿杀叛徒风际中。从此韦小宝携美人长居此地",
+        "chapter": "44",
+        "segID": "seg48",
+        "segIndex": 48,
+        "title": "二等通吃伯",
+        "notes": "",
+        "pointID": 19,
+        "dress code": "江湖"
+      },
+      "id": "539d94edc0bc8eab50c8339e7eb14cbb"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.6936678,
+          39.5210819
+        ]
+      },
+      "properties": {
+        "name": "通吃岛",
+        "event": "康熙平三藩，每年给韦小宝赏赐礼物。韦小宝离岛前给此岛改名钓鱼岛",
+        "chapter": "45",
+        "segID": "seg49",
+        "segIndex": 49,
+        "title": "一等通吃伯",
+        "notes": "",
+        "pointID": 19,
+        "dress code": "荒岛"
+      },
+      "id": "e1621f5ddf34f86ce68dcf09dc8beb44"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.1605683,
+          23.0016115
+        ]
+      },
+      "properties": {
+        "name": "台湾",
+        "event": "台湾已平，韦小宝跟随施琅去台湾游玩",
+        "chapter": "46",
+        "segID": "seg50",
+        "segIndex": 50,
+        "title": "",
+        "notes": "",
+        "pointID": 26,
+        "dress code": "荒岛"
+      },
+      "id": "e4da5886f5c0539da9e0647e8b294e77"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "康熙派韦小宝去打罗刹国",
+        "chapter": "47",
+        "segID": "seg51",
+        "segIndex": 51,
+        "title": "三等鹿鼎公、抚远大将军",
+        "notes": "从天津到北京",
+        "pointID": 3,
+        "dress code": "朝服"
+      },
+      "id": "c76c908ae3a0a126b108977a7a5a7a06"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.08445,
+          53.380463
+        ]
+      },
+      "properties": {
+        "name": "鹿鼎山",
+        "event": "韦小宝以水龙打破雅克萨城",
+        "chapter": "47",
+        "segID": "seg52",
+        "segIndex": 52,
+        "title": "",
+        "notes": "出山海关",
+        "pointID": 22,
+        "dress code": "出征"
+      },
+      "id": "d017ec81ef182891faea41c87bb96de6"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.8502818,
+          50.0968842
+        ]
+      },
+      "properties": {
+        "name": "瑷珲",
+        "event": "韦小宝驻扎在瑷珲过冬，再受康熙封赏",
+        "chapter": "48",
+        "segID": "seg53",
+        "segIndex": 53,
+        "title": "二等鹿鼎公、抚远大将军",
+        "notes": "驻军在呼玛尔",
+        "pointID": 27,
+        "dress code": "出征"
+      },
+      "id": "ee4ae0aaa1b0d5e842fa37c40a3de16c"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.588341,
+          51.97694
+        ]
+      },
+      "properties": {
+        "name": "尼布楚",
+        "event": "签尼布楚条约",
+        "chapter": "48",
+        "segID": "seg54",
+        "segIndex": 54,
+        "title": "",
+        "notes": "经过海拉尔。尼布楚条约 1689",
+        "pointID": 28,
+        "dress code": "朝服"
+      },
+      "id": "a824a64085494dabe7aab0249daf9a0c"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "韦小宝升为一等鹿鼎公",
+        "chapter": "49",
+        "segID": "seg55",
+        "segIndex": 55,
+        "title": "一等鹿鼎公、抚远大将军",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "亲贵"
+      },
+      "id": "7643018c36dc59b65d98cb14075dd1b1"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3912318,
+          39.9358889
+        ]
+      },
+      "properties": {
+        "name": "韦爵爷府",
+        "event": "韦小宝与茅十八重逢，被冤枉杀死陈近南而灰心不已",
+        "chapter": "49",
+        "segID": "seg56",
+        "segIndex": 56,
+        "title": "",
+        "notes": "",
+        "pointID": 14,
+        "dress code": "亲贵"
+      },
+      "id": "7436c1c6a5e7c5d81a442ec17f012c1a"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3919347,
+          39.8899984
+        ]
+      },
+      "properties": {
+        "name": "北京城",
+        "event": "韦小宝法场换人，救下了茅十八",
+        "chapter": "49",
+        "segID": "seg57",
+        "segIndex": 57,
+        "title": "",
+        "notes": "",
+        "pointID": 5,
+        "dress code": "朝服"
+      },
+      "id": "96b46606cfeb0e0d63b577059565c463"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3919347,
+          39.8899984
+        ]
+      },
+      "properties": {
+        "name": "北京城",
+        "event": "韦小宝向天地会说明原委，天地会逼韦小宝行刺康熙",
+        "chapter": "49",
+        "segID": "seg58",
+        "segIndex": 58,
+        "title": "一等鹿鼎公、抚远大将军；天地会青木堂香主",
+        "notes": "",
+        "pointID": 5,
+        "dress code": "江湖"
+      },
+      "id": "7de5f641a9448e6304d77983f5b1b056"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "properties": {
+        "name": "皇宫",
+        "event": "康熙已经知道韦小宝去了天地会，逼他选边，韦小宝无法抉择",
+        "chapter": "50",
+        "segID": "seg59",
+        "segIndex": 59,
+        "title": "一等鹿鼎公；天地会青木堂香主",
+        "notes": "",
+        "pointID": 3,
+        "dress code": "朝服"
+      },
+      "id": "041999e481507e63e7f18e2e2a4709cd"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.6982386,
+          33.7248317
+        ]
+      },
+      "properties": {
+        "name": "泗阳",
+        "event": "韦小宝回乡省亲船至泗阳，见到顾炎武等人。韦小宝座船被烧，顺势化装假死",
+        "chapter": "50",
+        "segID": "seg60",
+        "segIndex": 60,
+        "title": "",
+        "notes": "",
+        "pointID": 29,
+        "dress code": "亲贵"
+      },
+      "id": "aaf30c12eebc9b39a6690007e8306582"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.4077658,
+          32.3968554
+        ]
+      },
+      "properties": {
+        "name": "扬州",
+        "event": "韦小宝接上母亲",
+        "chapter": "50",
+        "segID": "seg61",
+        "segIndex": 61,
+        "title": "",
+        "notes": "",
+        "pointID": 2,
+        "dress code": "亲贵"
+      },
+      "id": "0f8332f3540a083f66da1b12adc3bb63"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.2651597,
+          25.6074778
+        ]
+      },
+      "properties": {
+        "name": "大理",
+        "event": "全家隐居大理，从此消失于江湖",
+        "chapter": "50",
+        "segID": "seg62",
+        "segIndex": 62,
+        "title": "",
+        "notes": "于康熙第一次南巡（1684）前",
+        "pointID": 30,
+        "dress code": "亲贵"
+      },
+      "id": "80fbf2c758142917377ef866ba469a7a"
+    }
+  ]
+}

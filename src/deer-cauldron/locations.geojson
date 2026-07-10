@@ -1,0 +1,788 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 0,
+        "name": "崇德",
+        "mapName": "桐乡市崇福镇",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "江南近海滨的一条大道上；浙江；杭州府崇德县",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.4315751,
+          30.5291736
+        ]
+      },
+      "id": "920eaa38480814e1626dcb644ca1443d"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 1,
+        "name": "嘉兴",
+        "mapName": "嘉兴",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.7510971,
+          30.7474425
+        ]
+      },
+      "id": "5f4413f55b786dc8bb4fcba1ae7e64ca"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 2,
+        "name": "扬州",
+        "mapName": "扬州",
+        "key": true,
+        "type": "城市",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-城市"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.4077658,
+          32.3968554
+        ]
+      },
+      "id": "adbe1893b9917906bfdaaf62f75c00a8"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 3,
+        "name": "皇宫",
+        "mapName": "故宫博物院",
+        "key": true,
+        "type": "皇宫",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-皇宫"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3907817,
+          39.9174311
+        ]
+      },
+      "id": "04d2a365001b5d571864887a27aca2af"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 4,
+        "name": "康亲王府",
+        "mapName": "礼亲王府",
+        "type": "大宅",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "后改称礼亲王府",
+        "notes": "",
+        "iconId": "location-大宅"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3700922,
+          39.9191843
+        ]
+      },
+      "id": "7a86b4e124af11ed9d6c3622d200f500"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 5,
+        "name": "北京城",
+        "mapName": "北京天桥",
+        "type": "北京",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "非王公贵戚一般在南城活动",
+        "notes": "银杏胡同。那前五房中，长房莲花堂该管福建，二房洪顺堂该管广东，三房家后堂该管广西，四房参太堂该管湖南、湖北，五房宏化堂该管浙江。后五房中，长房青木堂该管江苏，二房赤火堂该管贵州，三房西金堂该管四川，四房玄水堂该管云南，五房黄土堂该管中州河南。",
+        "iconId": "location-北京"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3919347,
+          39.8899984
+        ]
+      },
+      "id": "9d583931d2d6afb8e8b5cfeea3451729"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 6,
+        "name": "小镇",
+        "mapName": "北京郭公庄",
+        "type": "乡间",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "北京西南廿余里",
+        "notes": "北京西南廿余里一处小镇",
+        "iconId": "location-乡间"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.2960281,
+          39.8133778
+        ]
+      },
+      "id": "408291318dc0ac4f3532e0e71c003a43"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 7,
+        "name": "庄家大屋",
+        "mapName": "周口店镇",
+        "type": "大宅",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "16",
+        "description": "虚构",
+        "notes": "在深山之中，从不跟外面人来往；从扬州来到香河，离京已近，折向西南来到庄家大屋",
+        "iconId": "location-大宅"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.9456128,
+          39.6797024
+        ]
+      },
+      "id": "79507151025be48e22586eca29f0d24c"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 8,
+        "name": "五台山",
+        "mapName": "五台山清凉寺",
+        "key": true,
+        "type": "山岭",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "清凉寺在清凉山之巅。一入五台山，行不数里便是一座寺庙，过涌泉寺后，经台麓寺、石佛庙、普济寺、古佛寺、金刚库、白云寺、金灯寺而至灵境寺。当晚在灵境寺借宿一宵，次晨折回向北，到金阁寺后向西数里，便是清凉寺了。",
+        "iconId": "location-山岭"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.491112,
+          38.9619905
+        ]
+      },
+      "id": "d0abcfb024d749d8e8e4cbd4fb35454f"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 9,
+        "name": "神龙岛",
+        "mapName": "椵岛",
+        "key": true,
+        "type": "海岛",
+        "labelAnchor": "right",
+        "labelOffsetX": "-0.2",
+        "labelOffsetY": "0",
+        "labelMinZoom": "",
+        "debut": "19",
+        "description": "虚构，姑且放在毛东珠之父毛文龙的皮岛，今朝鲜椵岛",
+        "notes": "海船从秦皇岛登录，回北京",
+        "iconId": "location-海岛"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.6532201,
+          39.5554238
+        ]
+      },
+      "id": "20c6334b1fe9124409fd2e488bd42448"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 10,
+        "name": "少林寺",
+        "mapName": "少林寺",
+        "type": "大宅",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-大宅"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.9352133,
+          34.5084042
+        ]
+      },
+      "id": "a33c52bd6ec81e43a523fcaf099743c7"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 11,
+        "name": "崇祯思陵",
+        "mapName": "崇祯思陵",
+        "type": "乡间",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "明思陵",
+        "notes": "",
+        "iconId": "location-乡间"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.2322,
+          40.2912
+        ]
+      },
+      "id": "3fcea2ac38d5250fbfacc2fbaab6c2b8"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 12,
+        "name": "沧州",
+        "mapName": "沧州",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "击退桑杰其实在饭店十里外的韦尔庄",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.872441,
+          38.3089457
+        ]
+      },
+      "id": "9a978e73214b309982303592a945bd7e"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 13,
+        "name": "河间",
+        "mapName": "河间",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "河间到献县之间",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.0901457,
+          38.4425293
+        ]
+      },
+      "id": "75caf99744ce9a2c07605948934902b1"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 14,
+        "name": "韦爵爷府",
+        "mapName": "帽儿胡同",
+        "type": "大宅",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "29",
+        "description": "铜帽儿胡同为虚构，姑且放在帽儿胡同",
+        "notes": "铜帽儿胡同",
+        "iconId": "location-大宅"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3912318,
+          39.9358889
+        ]
+      },
+      "id": "d2d0a6ce332ea4283733600de94eb76d"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 15,
+        "name": "郑州",
+        "mapName": "郑州",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.6536663,
+          34.7475076
+        ]
+      },
+      "id": "559cd22d7c8429f5147c22aa9221c8eb"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 16,
+        "name": "昆明",
+        "mapName": "昆明",
+        "key": true,
+        "type": "城市",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-城市"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.720287,
+          25.0186616
+        ]
+      },
+      "id": "6c4a207d3ed435d743567346c23a778f"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 17,
+        "name": "曲靖",
+        "mapName": "曲靖",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.986131,
+          25.719931
+        ]
+      },
+      "id": "9b4e8e2980aca6df5245087652997784"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 18,
+        "name": "柳州",
+        "mapName": "柳州",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "经过潞城从吴三桂势力范围脱身",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3833252,
+          24.3105845
+        ]
+      },
+      "id": "6f1adcbd5376f8385c5ee89dab2137f9"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 19,
+        "name": "通吃岛",
+        "mapName": "Taehwa-Do",
+        "key": true,
+        "type": "海岛",
+        "labelAnchor": "left",
+        "labelOffsetX": "0.2",
+        "labelOffsetY": "0",
+        "labelMinZoom": "7",
+        "debut": "34",
+        "description": "虚构，神龙岛附近",
+        "notes": "从天津出海。离神龙岛不远处，左舷前方的一座无名小岛",
+        "iconId": "location-海岛"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.6936678,
+          39.5210819
+        ]
+      },
+      "id": "ce513fd86e7427162809a3871051047c"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 20,
+        "name": "北部海中",
+        "mapName": "Tavrichanka, Russia",
+        "type": "船",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "不可考，姑且放在海参崴附近，骑鹿可到牡丹江",
+        "notes": "很冷，有很多浮冰。登陆后是无边无际的平原",
+        "iconId": "location-船"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.8633645,
+          43.3266836
+        ]
+      },
+      "id": "c1ca988278589f28e0fb626760486c38"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 21,
+        "name": "牡丹江",
+        "mapName": "牡丹江",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.013384,
+          44.635006
+        ]
+      },
+      "id": "dbf035d2ae211d2baad768f263246f61"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 22,
+        "name": "鹿鼎山",
+        "mapName": "Albazino, Russia",
+        "key": true,
+        "type": "鹿鼎山",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "34",
+        "description": "即雅克萨",
+        "notes": "呼玛尔窝集山，黑龙江和阿穆尔江两江江汇处",
+        "iconId": "location-鹿鼎山"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.08445,
+          53.380463
+        ]
+      },
+      "id": "8dfa2e589763bc270774801b05df56bb"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 23,
+        "name": "莫斯科",
+        "mapName": "莫斯科",
+        "key": true,
+        "type": "莫斯科",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "1682 年",
+        "iconId": "location-莫斯科"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.6063916,
+          55.625578
+        ]
+      },
+      "id": "fb844fb0a216e90825400ddaaa730077"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 24,
+        "name": "北京郊区",
+        "mapName": "廊坊",
+        "type": "乡间",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "北京去天津塘沽的路上",
+        "iconId": "location-乡间"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6926134,
+          39.5302055
+        ]
+      },
+      "id": "e3e3e2ad2542be798bff6c1e17acc40d"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 25,
+        "name": "王屋山",
+        "mapName": "王屋山国家地质公园",
+        "type": "山岭",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-山岭"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.3211581,
+          35.2204861
+        ]
+      },
+      "id": "b15edd5fa2a1b2553e4a6ba92ffdd4fa"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 26,
+        "name": "台湾",
+        "mapName": "安平古堡",
+        "type": "城市",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-城市"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.1605683,
+          23.0016115
+        ]
+      },
+      "id": "4df7fae78f4cc3b5325111659a0ab8e6"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 27,
+        "name": "瑷珲",
+        "mapName": "瑷珲古城",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "驻军在呼玛尔",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.8502818,
+          50.0968842
+        ]
+      },
+      "id": "99d15b5c21d87078d5808d2be957c709"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 28,
+        "name": "尼布楚",
+        "mapName": "Nerchinsk, Russia",
+        "type": "城堡",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "经过海拉尔。尼布楚条约 1689",
+        "iconId": "location-城堡"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.588341,
+          51.97694
+        ]
+      },
+      "id": "176845fc65f1883cf80ceffccd043b42"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 29,
+        "name": "泗阳",
+        "mapName": "泗阳",
+        "type": "小镇",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "",
+        "iconId": "location-小镇"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.6982386,
+          33.7248317
+        ]
+      },
+      "id": "499e57e87a3fca54079739ae23492d79"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pointID": 30,
+        "name": "大理",
+        "mapName": "大理",
+        "type": "城市",
+        "labelAnchor": "",
+        "labelOffsetX": "",
+        "labelOffsetY": "",
+        "labelMinZoom": "",
+        "debut": "1",
+        "description": "",
+        "notes": "于康熙第一次南巡（1684）前",
+        "iconId": "location-城市"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.2651597,
+          25.6074778
+        ]
+      },
+      "id": "e9fd56ec2ce8c9e21d28f7ac10db934a"
+    }
+  ]
+}

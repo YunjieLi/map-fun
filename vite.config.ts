@@ -20,6 +20,7 @@ export default defineConfig({
         { src: 'src/spanish-missions', dest: 'src' },
         { src: 'src/deck-tests', dest: 'src' },
         { src: 'src/liancheng', dest: 'src' },
+        { src: 'src/deer-cauldron', dest: 'src' },
         { src: 'src/mapbox', dest: 'src' },
         { src: 'favicon.ico', dest: '.' },
       ],

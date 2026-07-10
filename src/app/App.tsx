@@ -15,6 +15,7 @@ export default function App() {
         <Route path="/spanish-california" element={<LegacyPage src="/src/spanish-missions/index.html" title="Spanish Missions" />} />
         <Route path="/deck-tests" element={<LegacyPage src="/src/deck-tests/index.html" title="Deck Tests" />} />
         <Route path="/liancheng" element={<LegacyPage src="/src/liancheng/index.html" title="连城诀" />} />
+        <Route path="/deer-cauldron" element={<LegacyPage src="/src/deer-cauldron/index.html" title="鹿鼎记" />} />
       </Routes>
     </BrowserRouter>
   )
