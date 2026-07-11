@@ -104,8 +104,32 @@ function featureId(parts) {
   return crypto.createHash('md5').update(parts.join('|')).digest('hex');
 }
 
+function ensureSpaceAfterLeadingEmoji(text) {
+  const trimmed = String(text || '').trim();
+  if (!trimmed) return '';
+  const match = trimmed.match(/^(\p{Extended_Pictographic}+\uFE0F?)/u);
+  if (!match) return trimmed;
+  const emoji = match[0];
+  const rest = trimmed.slice(emoji.length);
+  if (rest.charAt(0) === ' ') return trimmed;
+  return `${emoji} ${rest}`;
+}
+
+function splitHuaziDetail(detail) {
+  const text = String(detail || '').trim().replace(/[,，]+\s*$/, '');
+  if (!text) return [];
+  return text
+    .split(/(?=\p{Extended_Pictographic})/u)
+    .map((part) => ensureSpaceAfterLeadingEmoji(part.replace(/[,，]+\s*$/, '').trim()))
+    .filter(Boolean);
+}
+
+function normalizeHuaziDetail(detail) {
+  return splitHuaziDetail(detail).join('，');
+}
+
 function readCsv(name) {
-  return parseCsv(fs.readFileSync(path.join(dataDir, name), 'utf8'));
+  return parseCsv(fs.readFileSync(path.join(dataDir, 'references', name), 'utf8'));
 }
 
 function buildLocations() {
@@ -161,6 +185,7 @@ function buildEvents(locations) {
     const chapter = rawChapter || lastChapter;
     const title = row['头衔'].trim();
     const eventText = row['事件'].trim();
+    const huaziDetail = normalizeHuaziDetail(row['花字-详细'].trim());
     const notes = row['地点备注'].trim();
 
     return {
@@ -169,6 +194,7 @@ function buildEvents(locations) {
       properties: {
         name: locationName,
         event: eventText,
+        huaziDetail,
         chapter,
         segID: `seg${index}`,
         segIndex: index,

@@ -19,7 +19,8 @@
         "title": "",
         "notes": "江南近海滨的一条大道上；浙江；杭州府崇德县",
         "pointID": 0,
-        "dress code": ""
+        "dress code": "",
+        "huaziDetail": "📖 引子：黄宗羲、顾炎武、吕留良聊“逐鹿问鼎”的典故"
       },
       "id": "f54200c8d7f93bc757fce2bded11cec4"
     },
@@ -41,7 +42,8 @@
         "title": "",
         "notes": "",
         "pointID": 1,
-        "dress code": ""
+        "dress code": "",
+        "huaziDetail": ""
       },
       "id": "81634db09984c3a40bebdc2bc43d4b17"
     },
@@ -64,7 +66,8 @@
         "notes": "",
         "pointID": 2,
         "dress code": "小屁孩",
-        "dress code - end": "小太监"
+        "dress code - end": "小太监",
+        "huaziDetail": "👋 韦小宝随茅十八进京"
       },
       "id": "e032dda0cce90fbd4363b883e95749eb"
     },
@@ -86,7 +89,8 @@
         "title": "小桂子",
         "notes": "",
         "pointID": 3,
-        "dress code": "小太监"
+        "dress code": "小太监",
+        "huaziDetail": "🏅荣升： 太监小桂子，📅 结识小玄子康熙"
       },
       "id": "e20cc6b0cdf4474b04553c3841d6a989"
     },
@@ -108,7 +112,8 @@
         "title": "六品首领太监",
         "notes": "",
         "pointID": 3,
-        "dress code": "大太监"
+        "dress code": "大太监",
+        "huaziDetail": "📅 擒鳌拜有功，🏅荣升： 六品首领太监"
       },
       "id": "f0759d2d85b329f21d1bf73f776c4c6f"
     },
@@ -130,7 +135,8 @@
         "title": "尚膳监副总管太监",
         "notes": "",
         "pointID": 3,
-        "dress code": "大太监"
+        "dress code": "大太监",
+        "huaziDetail": "📅 海大富被皇后所杀，🏅荣升： 尚膳监副总管太监"
       },
       "id": "2286285489d9ed087363b915d16cfa8e"
     },
@@ -152,7 +158,8 @@
         "title": "",
         "notes": "",
         "pointID": 4,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "📅 韦小宝杀鳌拜，随即被天地会带走"
       },
       "id": "6019519a7c7a65c6c50af5ce55d36c28"
     },
@@ -174,7 +181,8 @@
         "title": "尚膳监副总管太监；天地会青木堂香主，陈近南弟子",
         "notes": "银杏胡同。那前五房中，长房莲花堂该管福建，二房洪顺堂该管广东，三房家后堂该管广西，四房参太堂该管湖南、湖北，五房宏化堂该管浙江。后五房中，长房青木堂该管江苏，二房赤火堂该管贵州，三房西金堂该管四川，四房玄水堂该管云南，五房黄土堂该管中州河南。",
         "pointID": 5,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "🏅荣升： 陈近南弟子，🏅荣升： 天地会青木堂香主"
       },
       "id": "3ce1d8598865837a5a6c561020d09278"
     },
@@ -196,7 +204,8 @@
         "title": "",
         "notes": "",
         "pointID": 3,
-        "dress code": "大太监"
+        "dress code": "大太监",
+        "huaziDetail": ""
       },
       "id": "dcdaf84e42cfb7fc9d1ffc8ca6ea781c"
     },
@@ -218,7 +227,8 @@
         "title": "",
         "notes": "杨柳胡同，后来在南豆芽胡同",
         "pointID": 5,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": ""
       },
       "id": "085781271c6a96a58b50492b7448d55d"
     },
@@ -240,7 +250,8 @@
         "title": "",
         "notes": "",
         "pointID": 3,
-        "dress code": "大太监"
+        "dress code": "大太监",
+        "huaziDetail": "💕 遇见： 花雕茯苓猪小郡主"
       },
       "id": "d700cb255b17884d3138f4fddcb3dca2"
     },
@@ -262,7 +273,8 @@
         "title": "",
         "notes": "",
         "pointID": 4,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "📒 《四十二章经》+1"
       },
       "id": "7166547bd9376a1823e48d4f5bdca5d9"
     },
@@ -284,7 +296,8 @@
         "title": "御前侍卫副总管，穿黄马褂；天地会青木堂香主，陈近南弟子",
         "notes": "",
         "pointID": 3,
-        "dress code": "大太监"
+        "dress code": "大太监",
+        "huaziDetail": "💕 遇见： 方怡，📅 韦小宝发现太后机密，📒 《四十二章经》+3，📅 康熙派韦小宝去五台山探访顺治，🏅荣升： 御前侍卫副总管，穿黄马褂"
       },
       "id": "0fba3ac9cadbb1e576227d68e95a362a"
     },
@@ -306,7 +319,8 @@
         "title": "",
         "notes": "北京西南廿余里一处小镇",
         "pointID": 6,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📒 陶宫娥说出《四十二章经》的龙脉秘密"
       },
       "id": "67fa302b835dba83125655987cd54a24"
     },
@@ -328,7 +342,8 @@
         "title": "",
         "notes": "在深山之中，从不跟外面人来往",
         "pointID": 7,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "💕 遇见： 双儿"
       },
       "id": "a99be8ced935da5faeb60e64d6913636"
     },
@@ -350,7 +365,8 @@
         "title": "",
         "notes": "清凉寺在清凉山之巅。一入五台山，行不数里便是一座寺庙，过涌泉寺后，经台麓寺、石佛庙、普济寺、古佛寺、金刚库、白云寺、金灯寺而至灵境寺。当晚在灵境寺借宿一宵，次晨折回向北，到金阁寺后向西数里，便是清凉寺了。",
         "pointID": 8,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "📅 见到秘密出家的顺治"
       },
       "id": "535789d2a44f7d66766ef92528b30233"
     },
@@ -372,7 +388,8 @@
         "title": "",
         "notes": "如归客栈",
         "pointID": 5,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": ""
       },
       "id": "9421e70319eb262fc78d9dcb35d26ff5"
     },
@@ -395,7 +412,8 @@
         "notes": "海船从秦皇岛登录，回北京",
         "pointID": 9,
         "dress code": "江湖，船上",
-        "dress code - end": "江湖"
+        "dress code - end": "江湖",
+        "huaziDetail": "🏅荣升： 神龙教白龙使，💕 遇见： 苏荃"
       },
       "id": "fc9407ae08ad6f061947533e69ffbfe4"
     },
@@ -418,7 +436,8 @@
         "notes": "",
         "pointID": 3,
         "dress code": "船上，江湖",
-        "dress code - end": "朝服"
+        "dress code - end": "朝服",
+        "huaziDetail": "📅 康熙派韦小宝作为替身出家，🏅荣升： 骁骑营正黄旗副都统，💕 遇见： 建宁公主"
       },
       "id": "a05466ef80c17a35f40d16713561cc75"
     },
@@ -441,7 +460,8 @@
         "notes": "",
         "pointID": 10,
         "dress code": "江湖",
-        "dress code - end": "和尚"
+        "dress code - end": "和尚",
+        "huaziDetail": "🏅荣升： 晦明禅师，💕 遇见： 阿珂"
       },
       "id": "d9f775bcdff474901e441c0c0dc3a545"
     },
@@ -463,7 +483,8 @@
         "title": "骁骑营正黄旗副都统、兼御前侍卫副总管；天地会青木堂香主，陈近南弟子；神龙教白龙使；少林弟子晦明，清凉寺住持",
         "notes": "中间去金阁寺暂避，康熙见到了顺治",
         "pointID": 8,
-        "dress code": "和尚"
+        "dress code": "和尚",
+        "huaziDetail": "🏅荣升： 清凉寺住持，📅 康熙与顺治相见，📅 康熙遇刺，韦小宝舍命相救"
       },
       "id": "560e4f648994d1488f4cab7597c4e9cf"
     },
@@ -485,7 +506,8 @@
         "title": "骁骑营正黄旗副都统、兼御前侍卫副总管；天地会青木堂香主，陈近南弟子；神龙教白龙使",
         "notes": "",
         "pointID": 3,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 韦小宝遇见前明公主九难，📒 《四十二章经》+1"
       },
       "id": "962b3e389fe9573a4a295d64caaca93a"
     },
@@ -507,7 +529,8 @@
         "title": "",
         "notes": "",
         "pointID": 11,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 九难拜谒崇祯陵墓"
       },
       "id": "9fee19d9baa36a66af2be645e0bd2736"
     },
@@ -529,7 +552,8 @@
         "title": "",
         "notes": "击退桑杰其实在饭店十里外的韦尔庄",
         "pointID": 12,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 韦小宝击退桑杰喇嘛"
       },
       "id": "9cdbb5cf0ea737e861b97acb04c9049b"
     },
@@ -552,7 +576,8 @@
         "notes": "河间到献县之间",
         "pointID": 13,
         "dress code": "江湖",
-        "dress code - end": "朝服"
+        "dress code - end": "朝服",
+        "huaziDetail": "📅 河间府杀龟大会，🏅荣升： 神尼九难弟子"
       },
       "id": "11438a422b2a38dbf6bc21584763f95f"
     },
@@ -574,7 +599,8 @@
         "title": "一等子爵，吴应熊赐婚大臣；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子",
         "notes": "",
         "pointID": 3,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 韦小宝、康熙撞破假太后，假太后逃跑，📒 《四十二章经》+1，🏅荣升： 一等子爵，吴应熊赐婚大臣"
       },
       "id": "d9d2ba2bdfca8ac2df48b7042ddb365b"
     },
@@ -596,7 +622,8 @@
         "title": "",
         "notes": "铜帽儿胡同",
         "pointID": 14,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "📅 获得子爵府"
       },
       "id": "7157e1d53c2f8e4ba7a3367482c4ec1f"
     },
@@ -618,7 +645,8 @@
         "title": "",
         "notes": "吴三桂使节在罗甸迎接",
         "pointID": 15,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 韦小宝和建宁公主风光旖旎"
       },
       "id": "9431e378429b2ee06fadface22c32bb6"
     },
@@ -640,7 +668,8 @@
         "title": "",
         "notes": "",
         "pointID": 16,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 造访吴三桂，📒 《四十二章经》+1，全部集齐，📅 遇见李自成"
       },
       "id": "d61ed7e53c2b7f28cd74fc0d9b5379e1"
     },
@@ -662,7 +691,8 @@
         "title": "",
         "notes": "",
         "pointID": 17,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": ""
       },
       "id": "1201bbbd0078b0165748ac4861a1afb8"
     },
@@ -684,7 +714,8 @@
         "title": "",
         "notes": "经过潞城从吴三桂势力范围脱身",
         "pointID": 18,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": ""
       },
       "id": "9941733f6e29372c321c1fc83df7bfdd"
     },
@@ -706,7 +737,8 @@
         "title": "一等子爵，巴图鲁；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子",
         "notes": "",
         "pointID": 3,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 受命剿灭神龙岛，🏅荣升： 一等子爵，巴图鲁"
       },
       "id": "22697367d37213d062078ad48105133c"
     },
@@ -728,7 +760,8 @@
         "title": "",
         "notes": "原来那八个四色小圈，是在黑龙江之北，正当阿穆尔河和黑龙江合流之处，在呼玛尔窝集山正北，阿穆尔山西北。八个小圈之间写着两个黄色满洲字，译成汉字，乃是“鹿鼎山”三字。",
         "pointID": 14,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "📒 双儿拼出龙脉地图"
       },
       "id": "2320df4aa3d61b2e15dc91e5c3296812"
     },
@@ -751,7 +784,8 @@
         "notes": "从天津出海。离神龙岛不远处，左舷前方的一座无名小岛",
         "pointID": 19,
         "dress code": "江湖，船上",
-        "dress code - end": "江湖"
+        "dress code - end": "江湖",
+        "huaziDetail": ""
       },
       "id": "b53d8ea45dff686a96ae46aa3c0b9784"
     },
@@ -774,7 +808,8 @@
         "notes": "很冷，有很多浮冰。登陆后是无边无际的平原",
         "pointID": 20,
         "dress code": "船上",
-        "dress code - end": "荒岛"
+        "dress code - end": "荒岛",
+        "huaziDetail": "📅 韦小宝被洪教主所擒，跳船脱身"
       },
       "id": "b6c8f69a87a7017c2f91d57083a21f3e"
     },
@@ -796,7 +831,8 @@
         "title": "",
         "notes": "",
         "pointID": 21,
-        "dress code": "荒岛"
+        "dress code": "荒岛",
+        "huaziDetail": "📅 骑鹿逃跑"
       },
       "id": "6b5892ca3bc279f3b3147c51fdcf8033"
     },
@@ -818,7 +854,8 @@
         "title": "",
         "notes": "呼玛尔窝集山，黑龙江和阿穆尔江两江江汇处",
         "pointID": 22,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 韦小宝找到鹿鼎山，💕 遇见： 苏菲亚公主"
       },
       "id": "12fc7895dc6c1ff608b93d19f3052ac3"
     },
@@ -840,7 +877,8 @@
         "title": "一等子爵，巴图鲁；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子；沙俄管理东方鞑靼地方的伯爵",
         "notes": "1682 年",
         "pointID": 23,
-        "dress code": "罗刹"
+        "dress code": "罗刹",
+        "huaziDetail": "📅 帮助苏菲亚公主平叛成为罗刹摄政王"
       },
       "id": "a8bc1fb73eecb18ac5f5e8d65ab6f22a"
     },
@@ -862,7 +900,8 @@
         "title": "一等忠勇伯，巴图鲁；天地会青木堂香主，陈近南弟子；神龙教白龙使；九难弟子；沙俄管理东方鞑靼地方的伯爵",
         "notes": "1673年",
         "pointID": 3,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "🏅荣升： 一等忠勇伯，🏅荣升： 罗刹管理东方鞑靼地方的伯爵"
       },
       "id": "ce3516a77551650de6864009f7852b46"
     },
@@ -884,7 +923,8 @@
         "title": "",
         "notes": "北京去天津塘沽的路上",
         "pointID": 24,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": ""
       },
       "id": "bbe70a6182468337ad63df529a41e649"
     },
@@ -906,7 +946,8 @@
         "title": "",
         "notes": "",
         "pointID": 25,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 招揽王屋山入天地会，💕 遇见： 曾柔"
       },
       "id": "e6c66dd25873635eb4c869ae3ea6dccd"
     },
@@ -928,7 +969,8 @@
         "title": "",
         "notes": "",
         "pointID": 2,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "🏅荣升： 钦差大臣，📅 奉旨建史可法忠烈祠，📅 韦小宝胡天胡地"
       },
       "id": "44ba69cb67e0ad53b8ebe4ff5f5c5ab6"
     },
@@ -950,7 +992,8 @@
         "title": "",
         "notes": "来到香河，离京已近，折向西南来到庄家大屋",
         "pointID": 7,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 替庄家报文字狱之仇"
       },
       "id": "ab47747ab9b3860b2f3d12e28b5a2b65"
     },
@@ -972,7 +1015,8 @@
         "title": "",
         "notes": "",
         "pointID": 14,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 归辛树计划行刺康熙"
       },
       "id": "8ddf36669dd646d81ed770a015155c2f"
     },
@@ -994,7 +1038,8 @@
         "title": "",
         "notes": "",
         "pointID": 3,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 韦小宝护驾，📅 康熙知道了韦小宝的天地会身份"
       },
       "id": "54ae0c22635c9e8808607254b16807ec"
     },
@@ -1016,7 +1061,8 @@
         "title": "",
         "notes": "",
         "pointID": 14,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 韦小宝逃跑，伯爵府被炮轰"
       },
       "id": "a2a363e795be60cd611cd950f31f9ffa"
     },
@@ -1038,7 +1084,8 @@
         "title": "",
         "notes": "",
         "pointID": 24,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": ""
       },
       "id": "4f091cd64a7d20c442cac7cf7fa2edfd"
     },
@@ -1061,7 +1108,8 @@
         "notes": "",
         "pointID": 9,
         "dress code": "江湖，船上",
-        "dress code - end": "江湖"
+        "dress code - end": "江湖",
+        "huaziDetail": "📅 韦小宝反杀洪教主"
       },
       "id": "d21264ecb4861d5658f81cfaec4e8fd9"
     },
@@ -1084,7 +1132,8 @@
         "notes": "",
         "pointID": 19,
         "dress code": "船上",
-        "dress code - end": "江湖"
+        "dress code - end": "江湖",
+        "huaziDetail": "📅 陈近南被杀，📅 韦小宝流亡通吃岛，后来被康熙找到，🏅荣升： 二等通吃伯"
       },
       "id": "539d94edc0bc8eab50c8339e7eb14cbb"
     },
@@ -1106,7 +1155,8 @@
         "title": "一等通吃伯",
         "notes": "",
         "pointID": 19,
-        "dress code": "荒岛"
+        "dress code": "荒岛",
+        "huaziDetail": "📅 康熙平三藩，🏅荣升： 一等通吃伯"
       },
       "id": "e1621f5ddf34f86ce68dcf09dc8beb44"
     },
@@ -1128,7 +1178,8 @@
         "title": "",
         "notes": "",
         "pointID": 26,
-        "dress code": "荒岛"
+        "dress code": "荒岛",
+        "huaziDetail": "📅 康熙平台湾，郑克塽剃发投降"
       },
       "id": "e4da5886f5c0539da9e0647e8b294e77"
     },
@@ -1150,7 +1201,8 @@
         "title": "三等鹿鼎公、抚远大将军",
         "notes": "从天津到北京",
         "pointID": 3,
-        "dress code": "船上，朝服"
+        "dress code": "船上，朝服",
+        "huaziDetail": "📅 康熙派韦小宝打罗刹国，🏅荣升： 三等鹿鼎公、抚远大将军"
       },
       "id": "c76c908ae3a0a126b108977a7a5a7a06"
     },
@@ -1172,7 +1224,8 @@
         "title": "",
         "notes": "出山海关",
         "pointID": 22,
-        "dress code": "出征"
+        "dress code": "出征",
+        "huaziDetail": "📅 韦小宝赢得雅克萨之战"
       },
       "id": "d017ec81ef182891faea41c87bb96de6"
     },
@@ -1194,7 +1247,8 @@
         "title": "二等鹿鼎公、抚远大将军",
         "notes": "驻军在呼玛尔",
         "pointID": 27,
-        "dress code": "出征"
+        "dress code": "出征",
+        "huaziDetail": "🏅荣升： 二等鹿鼎公、抚远大将军"
       },
       "id": "ee4ae0aaa1b0d5e842fa37c40a3de16c"
     },
@@ -1216,7 +1270,8 @@
         "title": "",
         "notes": "经过海拉尔。尼布楚条约 1689",
         "pointID": 28,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 签订中俄尼布楚条约"
       },
       "id": "a824a64085494dabe7aab0249daf9a0c"
     },
@@ -1238,7 +1293,8 @@
         "title": "一等鹿鼎公、抚远大将军",
         "notes": "",
         "pointID": 3,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "🏅荣升： 一等鹿鼎公"
       },
       "id": "7643018c36dc59b65d98cb14075dd1b1"
     },
@@ -1260,7 +1316,8 @@
         "title": "",
         "notes": "",
         "pointID": 14,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "📅 韦小宝在康熙与天地会之间内心挣扎"
       },
       "id": "7436c1c6a5e7c5d81a442ec17f012c1a"
     },
@@ -1282,7 +1339,8 @@
         "title": "",
         "notes": "",
         "pointID": 5,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 韦小宝救下茅十八"
       },
       "id": "96b46606cfeb0e0d63b577059565c463"
     },
@@ -1304,7 +1362,8 @@
         "title": "一等鹿鼎公、抚远大将军；天地会青木堂香主",
         "notes": "",
         "pointID": 5,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": ""
       },
       "id": "7de5f641a9448e6304d77983f5b1b056"
     },
@@ -1326,7 +1385,8 @@
         "title": "一等鹿鼎公；天地会青木堂香主",
         "notes": "",
         "pointID": 3,
-        "dress code": "朝服"
+        "dress code": "朝服",
+        "huaziDetail": "📅 韦小宝无法脚踏两只船，老子不干了"
       },
       "id": "041999e481507e63e7f18e2e2a4709cd"
     },
@@ -1348,7 +1408,8 @@
         "title": "",
         "notes": "",
         "pointID": 29,
-        "dress code": "亲贵"
+        "dress code": "亲贵",
+        "huaziDetail": "📅 韦小宝假死失踪"
       },
       "id": "aaf30c12eebc9b39a6690007e8306582"
     },
@@ -1370,7 +1431,8 @@
         "title": "",
         "notes": "",
         "pointID": 2,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 韦小宝问母亲自己的父亲是谁"
       },
       "id": "0f8332f3540a083f66da1b12adc3bb63"
     },
@@ -1392,7 +1454,8 @@
         "title": "",
         "notes": "于康熙第一次南巡（1684）前",
         "pointID": 30,
-        "dress code": "江湖"
+        "dress code": "江湖",
+        "huaziDetail": "📅 韦小宝全家隐居大理，📅 康熙南巡，寻找韦小宝"
       },
       "id": "80fbf2c758142917377ef866ba469a7a"
     }

@@ -73,6 +73,58 @@
             filter: drop-shadow(0 2px 4px rgb(0 0 0 / 18%));
         }
 
+        .huazi-popup-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 3;
+        }
+
+        .huazi-popup-stack {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+        .huazi-popup {
+            position: absolute;
+            left: 0;
+            bottom: var(--huazi-bottom, 0);
+            box-sizing: border-box;
+            width: max-content;
+            min-width: 0;
+            max-width: 18rem;
+            padding: 0.4rem 0.65rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background: var(--surface);
+            box-shadow: 0 4px 14px rgb(0 0 0 / 14%);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.35;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            opacity: 0;
+            transform: translate(-50%, var(--huazi-offset-y, 18px));
+            transition:
+                transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.32s ease,
+                bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .huazi-popup.is-visible {
+            opacity: 1;
+        }
+
+        .huazi-popup.is-exiting {
+            opacity: 0;
+        }
+
         #map-ui {
             position: absolute;
             left: 0;
@@ -401,6 +453,42 @@
             color: var(--muted);
         }
 
+        .timeline-event__bullets {
+            margin: 0.25rem 0 0;
+            padding-left: 1.1rem;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .timeline-event__bullets li {
+            margin: 0.15rem 0;
+        }
+
+        .timeline-event__bullets li::marker {
+            color: var(--accent);
+        }
+
+        .timeline-event__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.35rem;
+        }
+
+        .timeline-event__tag {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            background: #ecfeff;
+            border: 1px solid #a5f3fc;
+            color: #0e7490;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+
         #timeline__range {
             position: relative;
             z-index: 3;
@@ -659,6 +747,12 @@
             white-space: nowrap;
         }
 
+        .data-table th.data-table__wide,
+        .data-table td.data-table__wide {
+            min-width: 18rem;
+            max-width: 28rem;
+        }
+
         @media (max-width: 768px) {
             #timeline__label {
                 min-width: 2.75rem;
@@ -704,6 +798,7 @@
         <div class="data-modal__tabs" role="tablist">
             <button type="button" id="data-modal__tab-events" class="data-modal__tab is-active" role="tab" aria-selected="true" aria-controls="data-modal__panel-events">events</button>
             <button type="button" id="data-modal__tab-locations" class="data-modal__tab" role="tab" aria-selected="false" aria-controls="data-modal__panel-locations">locations</button>
+            <button type="button" id="data-modal__tab-historical" class="data-modal__tab" role="tab" aria-selected="false" aria-controls="data-modal__panel-historical">historical</button>
         </div>
         <div id="data-modal__panel-events" class="data-modal__panel is-active" role="tabpanel">
             <div class="data-modal__panel-scroll">
@@ -729,6 +824,19 @@
             </div>
             <div class="data-modal__footer">
                 <button type="button" id="locations-export-btn" class="data-modal__export-btn">复制 locations.geojson</button>
+            </div>
+        </div>
+        <div id="data-modal__panel-historical" class="data-modal__panel" role="tabpanel" hidden>
+            <div class="data-modal__panel-scroll">
+                <table id="historical-table" class="data-table">
+                    <thead>
+                        <tr id="historical-table__head"></tr>
+                    </thead>
+                    <tbody id="historical-table__body"></tbody>
+                </table>
+            </div>
+            <div class="data-modal__footer">
+                <button type="button" id="historical-export-btn" class="data-modal__export-btn">复制 historical-events.tsv</button>
             </div>
         </div>
     </div>

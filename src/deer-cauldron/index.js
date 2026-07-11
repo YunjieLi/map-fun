@@ -71,6 +71,20 @@ var weiMarker = null;
 var weiMarkerAnimationId = null;
 var travelCameraMoveHandler = null;
 var travelCameraMoveTimeout = null;
+var huaziPopupLayer = null;
+var huaziPopupStack = null;
+var huaziPopupFallbackCoords = null;
+var HUAZI_POPUP_DURATION_MS = 2600;
+var HUAZI_POPUP_STAGGER_MS = 380;
+var HUAZI_POPUP_ENTER_MS = 320;
+var HUAZI_POPUP_EXIT_MS = 280;
+var HUAZI_POPUP_STACK_GAP_PX = 6;
+var HUAZI_POPUP_ENTER_OFFSET_PX = 18;
+var HUAZI_POPUP_EXIT_OFFSET_PX = 22;
+var HUAZI_POPUP_MARKER_GAP_PX = 8;
+var HUAZI_VIEWPORT_STACK_ESTIMATE_PX = 160;
+var HUAZI_VIEWPORT_EXTRA_MARGIN_PX = 24;
+var huaziViewportAdjustFrame = null;
 
 var locationByPointId = {};
 var tripEndpointPointIds = null;
@@ -299,6 +313,7 @@ function syncWeiMarkerPosition() {
 	var point = map.project(weiMarker.coords);
 	weiMarker.element.style.transform =
 		'translate(' + point.x + 'px, ' + point.y + 'px) translate(-50%, -100%)';
+	syncHuaziPopupPositions();
 }
 
 function setWeiMarkerVisible(visible) {
@@ -492,7 +507,11 @@ function animateWeiMarker(pathCoords, duration, onComplete, travelMeta) {
 				routeDisplayChapterIndex = selectedChapterIndex;
 				clearRouteTravel();
 			}
-			if (onComplete) onComplete();
+			continueAfterHuazi(
+				travelMeta && travelMeta.huaziSession,
+				travelMeta && travelMeta.toEvent,
+				onComplete
+			);
 		}
 	}
 
@@ -585,7 +604,12 @@ function animateWeiMarkerSequence(segments, onComplete, travelMeta) {
 				if (segment.toEvent && segment.toEvent.geometry) {
 					setWeiMarkerCoords(segment.toEvent.geometry.coordinates);
 				}
-				continue;
+				continueAfterHuazi(
+					travelMeta && travelMeta.huaziSession,
+					segment.toEvent,
+					playNextSegment
+				);
+				return;
 			}
 
 			var duration = getTravelDuration(segment.pathCoords);
@@ -597,6 +621,7 @@ function animateWeiMarkerSequence(segments, onComplete, travelMeta) {
 			}, Object.assign({}, travelMeta, {
 				fromPointId: segment.fromEvent ? segment.fromEvent.properties.pointID : null,
 				toPointId: segment.toEvent ? segment.toEvent.properties.pointID : null,
+				toEvent: segment.toEvent,
 				continueSequence: !isLastSegment,
 			}));
 			return;
@@ -619,7 +644,23 @@ function updateWeiMarkerForChapter(prevIndex, nextIndex, options) {
 
 	function finish() {
 		setWeiMarkerDressCode(nextDressCode);
-		if (options.onTravelComplete) options.onTravelComplete();
+		var huaziPromise = Promise.resolve();
+		if (options.huaziSession) {
+			var huaziFeature = null;
+			if (options.huaziEventId != null) {
+				huaziFeature = events.features.find(function(item) {
+					return item.id === options.huaziEventId;
+				});
+			} else if (nextEvent) {
+				huaziFeature = nextEvent;
+			}
+			if (huaziFeature) {
+				huaziPromise = options.huaziSession.showForEvent(huaziFeature);
+			}
+		}
+		huaziPromise.then(function() {
+			if (options.onTravelComplete) options.onTravelComplete();
+		});
 	}
 
 	if (!shouldShowWeiMarkerAtIndex(nextIndex)) {
@@ -668,6 +709,7 @@ function updateWeiMarkerForChapter(prevIndex, nextIndex, options) {
 
 	animateWeiMarkerSequence(segments, finish, {
 		toChapterIndex: nextIndex,
+		huaziSession: options.huaziSession,
 	});
 }
 
@@ -675,6 +717,7 @@ function setupWeiMarkerSync() {
 	if (!map || map._weiMarkerSyncReady) return;
 	map._weiMarkerSyncReady = true;
 	ensureWeiMarkerOverlay();
+	setupHuaziPopupSync();
 	map.on('move', syncWeiMarkerPosition);
 	map.on('resize', syncWeiMarkerPosition);
 }
@@ -878,11 +921,24 @@ function createTimelineEventButton(options) {
 
 	button.addEventListener('click', function() {
 		pauseTimelineAnimation();
-		setSelectedChapterIndex(options.chapterIndex, { force: true });
+		var jumpOptions = { force: true };
+		if (options.kind === 'book' && options.eventId != null) {
+			jumpOptions.huaziEventId = options.eventId;
+		}
+		setSelectedChapterIndex(options.chapterIndex, jumpOptions);
 	});
 
 	setupTimelineEventTooltip(button);
 	return button;
+}
+
+function parseHistoricalEventTags(tags) {
+	return String(tags || '')
+		.split(/[,，]/)
+		.map(function(tag) {
+			return tag.trim();
+		})
+		.filter(Boolean);
 }
 
 function buildHistoricalEventTooltipHtml(entry) {
@@ -893,18 +949,335 @@ function buildHistoricalEventTooltipHtml(entry) {
 	if (entry.summary) {
 		html += '<span class="timeline-event__desc">' + entry.summary + '</span>';
 	}
-	if (entry.tags) {
-		html += '<span class="timeline-event__meta">' + entry.tags + '</span>';
+	var tags = parseHistoricalEventTags(entry.tags);
+	if (tags.length) {
+		html += '<div class="timeline-event__tags">';
+		tags.forEach(function(tag) {
+			html += '<span class="timeline-event__tag">' + tag + '</span>';
+		});
+		html += '</div>';
 	}
 	return html;
+}
+
+function ensureSpaceAfterLeadingEmoji(text) {
+	var trimmed = String(text || '').trim();
+	if (!trimmed) return '';
+	var match = trimmed.match(/^(\p{Extended_Pictographic}+\uFE0F?)/u);
+	if (!match) return trimmed;
+	var emoji = match[0];
+	var rest = trimmed.slice(emoji.length);
+	if (rest.charAt(0) === ' ') return trimmed;
+	return emoji + ' ' + rest;
+}
+
+function splitHuaziLines(text) {
+	var normalized = String(text || '').trim().replace(/[,，]+\s*$/, '');
+	if (!normalized) return [];
+	return normalized
+		.split(/(?=\p{Extended_Pictographic})/u)
+		.map(function(part) {
+			return ensureSpaceAfterLeadingEmoji(part.replace(/[,，]+\s*$/, '').trim());
+		})
+		.filter(Boolean);
+}
+
+function splitHuaziDetail(detail) {
+	return splitHuaziLines(detail);
+}
+
+function createHuaziSession() {
+	var shownEventIds = new Set();
+	return {
+		showForEvent: function(feature) {
+			if (!feature || feature.id == null || shownEventIds.has(feature.id)) {
+				return Promise.resolve();
+			}
+			var lines = splitHuaziDetail(feature.properties.huaziDetail);
+			if (!lines.length) return Promise.resolve();
+			shownEventIds.add(feature.id);
+			return displayHuaziPopups(feature.geometry && feature.geometry.coordinates, lines);
+		},
+	};
+}
+
+function continueAfterHuazi(session, feature, next) {
+	var promise = session && feature ? session.showForEvent(feature) : Promise.resolve();
+	return promise.then(function() {
+		if (next) next();
+	});
+}
+
+function getHuaziViewportTopBufferPx() {
+	var markerHeight = 88;
+	ensureWeiMarker();
+	if (weiMarker && weiMarker.element && weiMarker.visible) {
+		markerHeight = weiMarker.element.offsetHeight || markerHeight;
+	}
+
+	var stackHeight = 0;
+	if (huaziPopupStack && huaziPopupStack.entries.length) {
+		huaziPopupStack.entries.forEach(function(entry) {
+			stackHeight += entry.el.getBoundingClientRect().height + HUAZI_POPUP_STACK_GAP_PX;
+		});
+	} else {
+		stackHeight = HUAZI_VIEWPORT_STACK_ESTIMATE_PX;
+	}
+
+	return markerHeight + HUAZI_POPUP_MARKER_GAP_PX + stackHeight + HUAZI_VIEWPORT_EXTRA_MARGIN_PX;
+}
+
+function getMapFitPadding(distanceKm) {
+	var base = distanceKm < 15
+		? { top: 80, bottom: 160, left: 80, right: 80 }
+		: { top: 60, bottom: 140, left: 60, right: 60 };
+	var huaziTop = getHuaziViewportTopBufferPx();
+	return {
+		top: base.top + huaziTop,
+		bottom: base.bottom,
+		left: base.left,
+		right: base.right,
+	};
+}
+
+function getHuaziFlyToOffset() {
+	return [0, Math.round(getHuaziViewportTopBufferPx() * 0.5)];
+}
+
+function scheduleEnsureHuaziPopupsInView() {
+	if (!map) return;
+	if (huaziViewportAdjustFrame) cancelAnimationFrame(huaziViewportAdjustFrame);
+	huaziViewportAdjustFrame = requestAnimationFrame(function() {
+		huaziViewportAdjustFrame = null;
+		ensureHuaziPopupsInView();
+	});
+}
+
+function ensureHuaziPopupsInView() {
+	if (!map || !huaziPopupStack || !huaziPopupStack.entries.length) return;
+
+	var container = map.getContainer();
+	var containerRect = container.getBoundingClientRect();
+	var edgePad = 16;
+	var minTop = Infinity;
+	var maxBottom = -Infinity;
+
+	huaziPopupStack.entries.forEach(function(entry) {
+		var rect = entry.el.getBoundingClientRect();
+		minTop = Math.min(minTop, rect.top);
+		maxBottom = Math.max(maxBottom, rect.bottom);
+	});
+
+	var panX = 0;
+	var panY = 0;
+	if (minTop < containerRect.top + edgePad) {
+		panY += containerRect.top + edgePad - minTop;
+	}
+	if (maxBottom > containerRect.bottom - edgePad) {
+		panY -= maxBottom - (containerRect.bottom - edgePad);
+	}
+
+	var stackRect = huaziPopupStack.el.getBoundingClientRect();
+	if (stackRect.left < containerRect.left + edgePad) {
+		panX = containerRect.left + edgePad - stackRect.left;
+	} else if (stackRect.right > containerRect.right - edgePad) {
+		panX = containerRect.right - edgePad - stackRect.right;
+	}
+
+	if (!panX && !panY) return;
+	map.panBy([panX, panY], { duration: 280, essential: true });
+}
+
+function getHuaziAnchorScreenPoint() {
+	if (!map) return null;
+
+	if (weiMarker && weiMarker.visible && weiMarker.coords) {
+		var point = map.project(weiMarker.coords);
+		var markerHeight = weiMarker.element ? weiMarker.element.offsetHeight : 0;
+		if (!markerHeight && weiMarker.img) markerHeight = weiMarker.img.offsetHeight;
+		if (!markerHeight) markerHeight = 88;
+		return {
+			x: point.x,
+			y: point.y - markerHeight - HUAZI_POPUP_MARKER_GAP_PX,
+		};
+	}
+
+	if (huaziPopupFallbackCoords) {
+		var fallbackPoint = map.project(huaziPopupFallbackCoords);
+		return {
+			x: fallbackPoint.x,
+			y: fallbackPoint.y - 48,
+		};
+	}
+
+	return null;
+}
+
+function ensureHuaziPopupLayer() {
+	if (!map) return null;
+	var container = map.getContainer();
+	if (!huaziPopupLayer || !container.contains(huaziPopupLayer)) {
+		huaziPopupLayer = container.querySelector('.huazi-popup-layer');
+	}
+	if (!huaziPopupLayer) {
+		huaziPopupLayer = document.createElement('div');
+		huaziPopupLayer.className = 'huazi-popup-layer';
+		container.appendChild(huaziPopupLayer);
+	}
+	return huaziPopupLayer;
+}
+
+function ensureHuaziStack() {
+	if (huaziPopupStack) return huaziPopupStack;
+
+	var layer = ensureHuaziPopupLayer();
+	if (!layer) return null;
+
+	var el = document.createElement('div');
+	el.className = 'huazi-popup-stack';
+	layer.appendChild(el);
+
+	huaziPopupStack = {
+		el: el,
+		entries: [],
+	};
+	return huaziPopupStack;
+}
+
+function layoutHuaziStack(stack) {
+	var offsetFromBottom = 0;
+	for (var index = stack.entries.length - 1; index >= 0; index -= 1) {
+		var entry = stack.entries[index];
+		entry.el.style.setProperty('--huazi-bottom', offsetFromBottom + 'px');
+		var height = entry.el.getBoundingClientRect().height;
+		offsetFromBottom += height + HUAZI_POPUP_STACK_GAP_PX;
+	}
+	scheduleEnsureHuaziPopupsInView();
+}
+
+function observeHuaziPopupHeight(entry, stack) {
+	if (!window.ResizeObserver || entry.resizeObserver) return;
+	entry.resizeObserver = new ResizeObserver(function() {
+		if (!huaziPopupStack || huaziPopupStack !== stack) return;
+		layoutHuaziStack(stack);
+	});
+	entry.resizeObserver.observe(entry.el);
+}
+
+function unobserveHuaziPopupHeight(entry) {
+	if (!entry.resizeObserver) return;
+	entry.resizeObserver.disconnect();
+	entry.resizeObserver = null;
+}
+
+function syncHuaziPopupPositions() {
+	if (!map || !huaziPopupStack || !huaziPopupStack.entries.length) return;
+	var anchor = getHuaziAnchorScreenPoint();
+	if (!anchor) return;
+	huaziPopupStack.el.style.transform = 'translate(' + anchor.x + 'px, ' + anchor.y + 'px)';
+}
+
+function clearHuaziPopupTimers(entry) {
+	if (entry.removeTimer) {
+		window.clearTimeout(entry.removeTimer);
+		entry.removeTimer = null;
+	}
+	if (entry.exitTimer) {
+		window.clearTimeout(entry.exitTimer);
+		entry.exitTimer = null;
+	}
+}
+
+function removeHuaziStackEntry(stack, entry) {
+	clearHuaziPopupTimers(entry);
+	unobserveHuaziPopupHeight(entry);
+	if (entry.el && entry.el.parentNode) entry.el.remove();
+	stack.entries = stack.entries.filter(function(item) {
+		return item !== entry;
+	});
+	if (stack.entries.length) {
+		layoutHuaziStack(stack);
+		return;
+	}
+	if (stack.el && stack.el.parentNode) stack.el.remove();
+	huaziPopupStack = null;
+}
+
+function spawnHuaziPopup(text) {
+	if (!text || !map) return;
+	var stack = ensureHuaziStack();
+	if (!stack) return;
+
+	var el = document.createElement('div');
+	el.className = 'huazi-popup';
+	el.textContent = text;
+	el.style.setProperty('--huazi-bottom', '0px');
+	el.style.setProperty('--huazi-offset-y', HUAZI_POPUP_ENTER_OFFSET_PX + 'px');
+	stack.el.appendChild(el);
+
+	var entry = {
+		el: el,
+		removeTimer: null,
+		exitTimer: null,
+	};
+	stack.entries.push(entry);
+	observeHuaziPopupHeight(entry, stack);
+	layoutHuaziStack(stack);
+	syncHuaziPopupPositions();
+
+	requestAnimationFrame(function() {
+		requestAnimationFrame(function() {
+			el.classList.add('is-visible');
+			el.style.setProperty('--huazi-offset-y', '0px');
+			layoutHuaziStack(stack);
+			syncHuaziPopupPositions();
+		});
+	});
+
+	entry.removeTimer = window.setTimeout(function() {
+		el.classList.remove('is-visible');
+		el.classList.add('is-exiting');
+		el.style.setProperty('--huazi-offset-y', (-HUAZI_POPUP_EXIT_OFFSET_PX) + 'px');
+		entry.exitTimer = window.setTimeout(function() {
+			removeHuaziStackEntry(stack, entry);
+		}, HUAZI_POPUP_EXIT_MS);
+	}, HUAZI_POPUP_DURATION_MS);
+}
+
+function displayHuaziPopups(coords, lines) {
+	if (!lines || !lines.length) return Promise.resolve();
+	if (coords) huaziPopupFallbackCoords = coords.slice();
+	return new Promise(function(resolve) {
+		lines.forEach(function(line, index) {
+			window.setTimeout(function() {
+				spawnHuaziPopup(line);
+				if (index === lines.length - 1) {
+					window.setTimeout(resolve, HUAZI_POPUP_ENTER_MS);
+				}
+			}, index * HUAZI_POPUP_STAGGER_MS);
+		});
+	});
+}
+
+function setupHuaziPopupSync() {
+	if (!map || map._huaziPopupSyncReady) return;
+	map._huaziPopupSyncReady = true;
+	ensureHuaziPopupLayer();
+	map.on('move', syncHuaziPopupPositions);
+	map.on('resize', syncHuaziPopupPositions);
 }
 
 function buildBookEventTooltipHtml(feature, chapterLabel) {
 	var props = feature.properties || {};
 	var html = '<strong class="timeline-event__title">' + (props.name || chapterLabel) + '</strong>';
 	html += '<span class="timeline-event__meta">' + chapterLabel + '</span>';
-	if (props.event) {
-		html += '<span class="timeline-event__desc">' + props.event + '</span>';
+	var lines = splitHuaziDetail(props.huaziDetail);
+	if (lines.length) {
+		html += '<ul class="timeline-event__bullets">';
+		lines.forEach(function(line) {
+			html += '<li>' + line + '</li>';
+		});
+		html += '</ul>';
 	}
 	return html;
 }
@@ -1055,7 +1428,8 @@ function renderTimelineBookEvents() {
 				chapterIndex: chapterIndex,
 				eventIndex: eventIndex,
 				totalCount: features.length,
-				ariaLabel: (props.name || chapterLabel) + '：' + (props.event || ''),
+				eventId: feature.id,
+				ariaLabel: (props.name || chapterLabel) + '：' + (props.huaziDetail || props.event || ''),
 				tooltipHtml: buildBookEventTooltipHtml(feature, chapterLabel),
 			}));
 		});
@@ -1142,9 +1516,7 @@ function flyToTravelPath(fromCoords, toCoords, options, callback, travelNames, p
 	var bbox = turf.bbox(line);
 	var distance = turf.length(line, { units: 'kilometers' });
 	var duration = options.instant ? 0 : (options.duration || 1200);
-	var padding = distance < 15
-		? { top: 80, bottom: 160, left: 80, right: 80 }
-		: { top: 60, bottom: 140, left: 60, right: 60 };
+	var padding = getMapFitPadding(distance);
 
 	function finish() {
 		cancelTravelCameraMove();
@@ -1190,7 +1562,9 @@ function setActiveEvent(eventId, options) {
 		map.jumpTo({
 			center: feature.geometry.coordinates,
 			zoom: Math.max(map.getZoom(), 5.5),
+			offset: getHuaziFlyToOffset(),
 		});
+		scheduleEnsureHuaziPopupsInView();
 		return;
 	}
 
@@ -1198,8 +1572,10 @@ function setActiveEvent(eventId, options) {
 		center: feature.geometry.coordinates,
 		zoom: Math.max(map.getZoom(), 5.5),
 		duration: options.force ? 1200 : 900,
+		offset: getHuaziFlyToOffset(),
 		essential: true,
 	});
+	map.once('moveend', scheduleEnsureHuaziPopupsInView);
 }
 
 function setSelectedChapterIndex(index, options) {
@@ -1209,6 +1585,8 @@ function setSelectedChapterIndex(index, options) {
 	var nextIndex = Math.min(Math.max(index, 0), chapterTimeline.length - 1);
 	var prevIndex = selectedChapterIndex;
 	if (nextIndex === selectedChapterIndex && !options.force) return;
+
+	options = Object.assign({ huaziSession: createHuaziSession() }, options);
 
 	if (!options.instant && !shouldAnimateChapterTransition(prevIndex, nextIndex)) {
 		options = Object.assign({}, options, { instant: true });
@@ -1229,7 +1607,9 @@ function setSelectedChapterIndex(index, options) {
 
 	var entry = chapterTimeline[selectedChapterIndex];
 	var lastEvent = getLastEventForChapter(entry);
-	if (lastEvent) {
+	if (options.huaziEventId != null) {
+		activeEventId = options.huaziEventId;
+	} else if (lastEvent) {
 		activeEventId = lastEvent.id;
 	}
 
@@ -1237,6 +1617,8 @@ function setSelectedChapterIndex(index, options) {
 		updateWeiMarkerForChapter(prevIndex, nextIndex, {
 			instant: options.instant,
 			onTravelComplete: options.onTravelComplete,
+			huaziSession: options.huaziSession,
+			huaziEventId: options.huaziEventId,
 		});
 	}
 
@@ -1260,6 +1642,42 @@ function setSelectedChapterIndex(index, options) {
 function stepTimelineChapter(delta) {
 	pauseTimelineAnimation();
 	setSelectedChapterIndex(selectedChapterIndex + delta);
+}
+
+function getCurrentTimelineEventIndex() {
+	if (activeEventId != null) {
+		for (var i = 0; i < sortedPanelEvents.length; i += 1) {
+			if (sortedPanelEvents[i].id === activeEventId) return i;
+		}
+	}
+
+	var entry = chapterTimeline[selectedChapterIndex];
+	var lastEvent = getLastEventForChapter(entry);
+	if (lastEvent) {
+		for (var j = 0; j < sortedPanelEvents.length; j += 1) {
+			if (sortedPanelEvents[j].id === lastEvent.id) return j;
+		}
+	}
+
+	return 0;
+}
+
+function stepTimelineEvent(delta) {
+	pauseTimelineAnimation();
+	if (!sortedPanelEvents.length) return;
+
+	var currentIndex = getCurrentTimelineEventIndex();
+	var nextIndex = Math.min(Math.max(currentIndex + delta, 0), sortedPanelEvents.length - 1);
+	if (nextIndex === currentIndex) return;
+
+	var feature = sortedPanelEvents[nextIndex];
+	var chapterIndex = getChapterTimelineIndex(parseInt(feature.properties.chapter, 10));
+	if (chapterIndex < 0) return;
+
+	setSelectedChapterIndex(chapterIndex, {
+		force: true,
+		huaziEventId: feature.id,
+	});
 }
 
 function updateTimelineControls() {
@@ -1383,12 +1801,15 @@ function setupTimeline() {
 		if (event.target && /input|textarea|select/i.test(event.target.tagName)) return;
 		if (event.target && event.target.isContentEditable) return;
 
-		if (event.key === 'ArrowRight' || event.key === ' ') {
+		if (event.key === 'ArrowRight') {
 			event.preventDefault();
-			stepTimelineChapter(1);
+			stepTimelineEvent(1);
 		} else if (event.key === 'ArrowLeft') {
 			event.preventDefault();
-			stepTimelineChapter(-1);
+			stepTimelineEvent(-1);
+		} else if (event.key === ' ') {
+			event.preventDefault();
+			playTimelineAnimation();
 		}
 	});
 }
@@ -1786,9 +2207,9 @@ function getLocationLabelOffsetExpression() {
 	return [
 		'match',
 		['get', 'name'],
-		'神龙岛', ['literal', [-0.2, 0]],
-		'通吃岛', ['literal', [0.2, 0]],
-		['literal', [0, 0.35]],
+		'神龙岛', ['literal', [-0.2, 1]],
+		'通吃岛', ['literal', [0.2, 1]],
+		['literal', [0, 1.15]],
 	];
 }
 
@@ -1816,7 +2237,7 @@ function getLocationLabelLayout(textSize) {
 	return {
 		'text-field': ['get', 'name'],
 		'text-size': textSize,
-		'text-offset': [0, 0.35],
+		'text-offset': [0, 1.15],
 		'text-anchor': 'top',
 		'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
 		'text-allow-overlap': true,
@@ -1956,6 +2377,8 @@ function initMap() {
 		language: basemapStyle.language,
 		worldview: basemapStyle.worldview,
 	});
+
+	map.addControl(new mapboxgl.NavigationControl(), 'top-right');
 
 	map.on('load', initMapContent);
 	map.on('style.load', function() {
@@ -2277,6 +2700,7 @@ var EVENT_PROPERTY_ORDER = [
 	'chapter',
 	'name',
 	'event',
+	'huaziDetail',
 	'title',
 	'notes',
 	'dress code',
@@ -2300,10 +2724,18 @@ var LOCATION_PROPERTY_ORDER = [
 	'description',
 	'notes',
 ];
+var HISTORICAL_PROPERTY_ORDER = [
+	'name',
+	'time',
+	'summary',
+	'chapter',
+	'tags',
+];
 var PROPERTY_LABELS = {
 	chapter: '章回',
 	name: '地点',
 	event: '事件',
+	huaziDetail: '花字-详细',
 	title: '头衔',
 	notes: '地点备注',
 	'dress code': 'dress code',
@@ -2326,6 +2758,13 @@ var PROPERTY_LABELS = {
 	id: 'id',
 	eventCount: '事件数',
 };
+var HISTORICAL_PROPERTY_LABELS = {
+	name: '名称',
+	time: '时间',
+	summary: '一句话介绍',
+	chapter: '回目',
+	tags: 'tags',
+};
 var BOOLEAN_PROPERTY_KEYS = {
 	key: true,
 	critical: true,
@@ -2333,10 +2772,12 @@ var BOOLEAN_PROPERTY_KEYS = {
 var INTEGER_PROPERTY_KEYS = {
 	pointID: true,
 	segIndex: true,
+	chapter: true,
 };
 
 var eventsTableColumns = [];
 var locationsTableColumns = [];
+var historicalTableColumns = [];
 
 function appendTableCell(row, text, options) {
 	options = options || {};
@@ -2413,7 +2854,16 @@ function buildLocationsTableColumns() {
 	return columns;
 }
 
+function buildHistoricalTableColumns() {
+	return HISTORICAL_PROPERTY_ORDER.map(function(key) {
+		return { kind: 'property', key: key };
+	});
+}
+
 function getColumnLabel(column) {
+	if (column.kind === 'property' && HISTORICAL_PROPERTY_LABELS[column.key]) {
+		return HISTORICAL_PROPERTY_LABELS[column.key];
+	}
 	if (column.kind === 'property') {
 		return PROPERTY_LABELS[column.key] || column.key;
 	}
@@ -2428,6 +2878,8 @@ function renderTableHead(headId, columns) {
 		var th = document.createElement('th');
 		th.scope = 'col';
 		th.textContent = getColumnLabel(column);
+		var className = getColumnClassName(column);
+		if (className) th.className = className;
 		head.appendChild(th);
 	});
 }
@@ -2480,9 +2932,18 @@ function isColumnEditable(column) {
 	return column.kind === 'property' || column.kind === 'longitude' || column.kind === 'latitude';
 }
 
+var WIDE_TABLE_PROPERTY_KEYS = {
+	event: true,
+	huaziDetail: true,
+	summary: true,
+};
+
 function getColumnClassName(column) {
 	if (column.kind === 'longitude' || column.kind === 'latitude') return 'data-table__coordinates';
 	if (column.kind === 'id') return 'data-table__id';
+	if (column.kind === 'property' && WIDE_TABLE_PROPERTY_KEYS[column.key]) {
+		return 'data-table__wide';
+	}
 	return '';
 }
 
@@ -2500,6 +2961,19 @@ function buildFeatureTableRow(feature, columns, options) {
 		});
 	});
 
+	return row;
+}
+
+function buildHistoricalTableRow(entry, columns) {
+	var row = document.createElement('tr');
+	columns.forEach(function(column) {
+		var value = entry[column.key];
+		if (column.key === 'chapter' && value != null) value = String(value);
+		appendTableCell(row, value, {
+			editable: true,
+			className: getColumnClassName(column),
+		});
+	});
 	return row;
 }
 
@@ -2539,9 +3013,25 @@ function populateLocationsTable() {
 	});
 }
 
+function populateHistoricalTable() {
+	var tbody = document.getElementById('historical-table__body');
+	if (!tbody) return;
+
+	historicalTableColumns = buildHistoricalTableColumns();
+	renderTableHead('historical-table__head', historicalTableColumns);
+	tbody.innerHTML = '';
+
+	historicalEvents.slice().sort(function(a, b) {
+		return (a.chapter || 0) - (b.chapter || 0);
+	}).forEach(function(entry) {
+		tbody.appendChild(buildHistoricalTableRow(entry, historicalTableColumns));
+	});
+}
+
 function syncDebuggingTables() {
 	populateEventsTable();
 	populateLocationsTable();
+	populateHistoricalTable();
 }
 
 function parseKeyCell(text) {
@@ -2664,6 +3154,40 @@ function collectLocationsGeojsonFromTable() {
 	};
 }
 
+function collectHistoricalEventsFromTable() {
+	var rows = document.querySelectorAll('#historical-table__body tr');
+	var columns = historicalTableColumns.length ? historicalTableColumns : buildHistoricalTableColumns();
+	var entries = [];
+
+	Array.prototype.forEach.call(rows, function(row) {
+		var properties = collectFeaturePropertiesFromRow(row.cells, columns);
+		var entry = {
+			name: properties.name || '',
+			time: properties.time || '',
+			summary: properties.summary || '',
+			chapter: parseInt(properties.chapter, 10) || 0,
+			tags: properties.tags || '',
+		};
+		if (entry.name && entry.chapter > 0) entries.push(entry);
+	});
+
+	return entries;
+}
+
+function serializeHistoricalEventsTsv(entries) {
+	var lines = ['名称\t时间\t一句话介绍\t回目\ttags'];
+	entries.forEach(function(entry) {
+		lines.push([
+			entry.name || '',
+			entry.time || '',
+			entry.summary || '',
+			String(entry.chapter || ''),
+			entry.tags || '',
+		].join('\t'));
+	});
+	return lines.join('\n') + '\n';
+}
+
 function copyGeojsonToClipboard(data, button) {
 	var text = JSON.stringify(data, null, 2) + '\n';
 	var label = button ? button.textContent : '';
@@ -2701,6 +3225,7 @@ function copyGeojsonToClipboard(data, button) {
 function applyTableEdits() {
 	events = collectEventsGeojsonFromTable();
 	locations = collectLocationsGeojsonFromTable();
+	historicalEvents = collectHistoricalEventsFromTable();
 	normalizeLocationProperties();
 	normalizeEventsData();
 	syncEventsWithLocations();
@@ -2730,6 +3255,42 @@ function exportLocationsGeojson() {
 	copyGeojsonToClipboard(collectLocationsGeojsonFromTable(), button);
 }
 
+function exportHistoricalEventsTsv() {
+	var button = document.getElementById('historical-export-btn');
+	var text = serializeHistoricalEventsTsv(collectHistoricalEventsFromTable());
+	var label = button ? button.textContent : '';
+
+	function showCopied() {
+		if (!button) return;
+		button.textContent = '已复制';
+		window.setTimeout(function() {
+			button.textContent = label;
+		}, 1500);
+	}
+
+	if (navigator.clipboard && navigator.clipboard.writeText) {
+		navigator.clipboard.writeText(text).then(showCopied).catch(function(error) {
+			console.error(error);
+		});
+		return;
+	}
+
+	var textarea = document.createElement('textarea');
+	textarea.value = text;
+	textarea.setAttribute('readonly', '');
+	textarea.style.position = 'fixed';
+	textarea.style.left = '-9999px';
+	document.body.appendChild(textarea);
+	textarea.select();
+	try {
+		document.execCommand('copy');
+		showCopied();
+	} catch (error) {
+		console.error(error);
+	}
+	document.body.removeChild(textarea);
+}
+
 function isDataModalOpen() {
 	var modal = document.getElementById('data-modal');
 	return !!(modal && modal.classList.contains('is-open'));
@@ -2748,6 +3309,7 @@ function setDataModalTab(tabName) {
 	var tabs = [
 		{ name: 'events', tabId: 'data-modal__tab-events', panelId: 'data-modal__panel-events' },
 		{ name: 'locations', tabId: 'data-modal__tab-locations', panelId: 'data-modal__panel-locations' },
+		{ name: 'historical', tabId: 'data-modal__tab-historical', panelId: 'data-modal__panel-historical' },
 	];
 
 	tabs.forEach(function(item) {
@@ -2795,15 +3357,19 @@ function setupDataModal() {
 	var openBtn = document.getElementById('data-modal__open');
 	var eventsTab = document.getElementById('data-modal__tab-events');
 	var locationsTab = document.getElementById('data-modal__tab-locations');
+	var historicalTab = document.getElementById('data-modal__tab-historical');
 	var eventsExportBtn = document.getElementById('events-export-btn');
 	var locationsExportBtn = document.getElementById('locations-export-btn');
+	var historicalExportBtn = document.getElementById('historical-export-btn');
 
 	if (closeBtn) closeBtn.addEventListener('click', closeDataModal);
 	if (openBtn) openBtn.addEventListener('click', openDataModal);
 	if (eventsTab) eventsTab.addEventListener('click', function() { setDataModalTab('events'); });
 	if (locationsTab) locationsTab.addEventListener('click', function() { setDataModalTab('locations'); });
+	if (historicalTab) historicalTab.addEventListener('click', function() { setDataModalTab('historical'); });
 	if (eventsExportBtn) eventsExportBtn.addEventListener('click', exportEventsGeojson);
 	if (locationsExportBtn) locationsExportBtn.addEventListener('click', exportLocationsGeojson);
+	if (historicalExportBtn) historicalExportBtn.addEventListener('click', exportHistoricalEventsTsv);
 
 	document.addEventListener('keydown', function(event) {
 		if (event.key === 'Escape' && isDataModalOpen()) {
