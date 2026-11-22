@@ -1,12 +1,17 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import LegacyPage from './LegacyPage'
 import Home from './Home'
+
+const CartoShop = lazy(() => import('./CartoShop'))
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+
+        <Route path="/carto-shop" element={<Suspense><CartoShop /></Suspense>} />
 
         {/* Legacy HTML map pages */}
         <Route path="/kings" element={<LegacyPage src="/src/kings/index.html" title="Kings" />} />

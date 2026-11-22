@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const maps = [
+  { href: '/carto-shop', label: 'Carto Shop', sub: 'Interactive Mapbox map' },
   { href: '/kings', label: 'Glorious Kings', sub: '王者荣耀·英雄地图' },
   { href: '/swordsmen', label: 'Smiling Swordsmen', sub: '在地图上重读《笑傲江湖》' },
   { href: '/spanish-california', label: 'Spanish Missions', sub: 'California mission chain on Mapbox Outdoors' },
