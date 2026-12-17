@@ -10,6 +10,15 @@ cp .env.example .env   # add your Mapbox public token (pk.*)
 npm run dev
 ```
 
+## Adding a page
+
+Register each fixed URL once in `src/app/routes.ts`. React Router and the GitHub Pages build use the same list. Add `toc: { label, sub }` to show a link on the home page. Omit it for unlisted pages.
+
+- HTML map: `{ path: '/atlas/archive', title: 'Archive', src: '/src/atlas/archive/index.html' }`. The build copies the entire `src/atlas/` directory, including data files.
+- React page: `{ path: '/atlas', title: 'Atlas', component: 'Atlas' }`. Default-export the page from `src/app/Atlas.tsx`.
+
+Use unique paths with letters, digits, hyphens or underscores in each segment, without a trailing slash. Run `npm run build` to generate `dist/<path>/index.html`. No separate router or Vite edits are needed.
+
 ## Maps
 
 - `kings` — 王者荣耀 hero map
